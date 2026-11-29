@@ -1,0 +1,129 @@
+<form (ngSubmit)="createSalesMen($event)">
+    <div class="flex flex-wrap global-div p-5 gap-2 lg:gap-0">
+        <div class="w-full mb-4">
+            @if(isEditMode()){
+            <h3 class="text-2xl font-semibold text-center mb-3">
+                <span class="gradient-heading">Edit Salesman</span>
+            </h3>
+            }@else{
+            <h3 class="text-2xl font-semibold text-center mb-3">
+                <span class="gradient-heading">Add Salesman</span>
+            </h3>
+            }
+            <hr class="second-color">
+        </div>
+
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="value" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.name">
+                    <label for="value" class="required">Name</label>
+                </div>
+            </p-floatLabel>
+            <app-field-errorS [field]="salesmenForm.name" [submit]="formSubmitted()" [backendErrors]="backendErrors()">
+            </app-field-errorS>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="code" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.code">
+                    <label for="code" class="required">Code</label>
+                </div>
+            </p-floatLabel>
+            <app-field-errorS [field]="salesmenForm.code" [submit]="formSubmitted()" [backendErrors]="backendErrors()">
+            </app-field-errorS>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="commissionRate" autocomplete="off" type="number" class="w-full"
+                        [formField]="salesmenForm.commissionRate">
+                    <label for="commissionRate">Commission Rate</label>
+                </div>
+            </p-floatLabel>
+            <app-field-errorS [field]="salesmenForm.commissionRate" [submit]="formSubmitted()"
+                [backendErrors]="backendErrors()">
+            </app-field-errorS>
+
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="email" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.email">
+                    <label for="email">Email</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="phone" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.phone">
+                    <label for="phone">Phone</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="address" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.address">
+                    <label for="address">Address</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="city" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.city">
+                    <label for="city">City</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <input pInputText pSize="small" id="country" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesmenForm.country">
+                    <label for="country">Country</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-8/12 w-full">
+                    <p-autoComplete [(ngModel)]="salesmenModel().chartOfAccountId" [ngModelOptions]="{standalone: true}"
+                        (ngModelChange)="updateField('chartOfAccountId',$event)"
+                        (completeMethod)="SearchDropDown($event,coaSearch.searchterm)" inputId="chartOfAccountId"
+                        optionLabel="name" [dropdown]="true" [suggestions]="coaSearchList()" optionValue="id"
+                        [showClear]="true" class="w-full"></p-autoComplete>
+                    <label for="chartOfAccountId">Chart Of Account</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        @if(isEditMode()){
+        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3 flex items-center gap-2">
+            <input id="isActive" type="checkbox" [formField]="salesmenForm.isActive" class="w-auto" />
+            <label for="isActive" class="mb-0 !text-lg font-medium gradient-heading">Active</label>
+        </div>
+        }
+
+
+        <div class="w-full flex justify-center m-3">
+            @if(isEditMode()){
+            <button class="global-button" type="submit" [disabled]="submit()">
+                {{ submit() ? 'Processing...' : 'Update Salesmen' }}
+            </button>
+            }@else{
+            <button class="global-button" type="submit" [disabled]="submit()">
+                {{ submit() ? 'Processing...' : 'Create Salesmen' }}
+            </button>
+            }
+        </div>
+    </div>
+
+</form>

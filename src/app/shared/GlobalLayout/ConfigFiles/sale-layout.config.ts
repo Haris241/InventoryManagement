@@ -25,6 +25,16 @@ export const SALES_LAYOUT_CONFIG: ModuleLayoutConfig = {
             children: [
                 { label: 'Add Sale Invoice', route: '/Sales/saleinvoiceadd' },
                 { label: 'Sale Invoice List', route: '/Sales/saleinvoicelist' },
+                { label: 'POS Invoice', route: '/Sales/posinvoiceadd' },
+                { label: 'POS Invoice List', route: '/Sales/posinvoicelist' },
+
+            ]
+        },
+        {
+            key: 'SalesMen', icon: 'people', label: 'Sales Men',
+            children: [
+                { label: 'Add Sales Men', route: '/Sales/salesmenadd' },
+                { label: 'Sales Men List', route: '/Sales/salesmenlist' },
             ]
         }
     ]

@@ -51,6 +51,31 @@ export const salesRoutes: Routes = [
                 path: 'saleinvoicelist',
                 loadComponent: () => import('../features/SaleModule/SaleInvoice/SaleInvoiceList/sale-invoice-list.component').then(m => m.SaleInvoiceListComponent)
             },
+            {
+                path: 'posinvoiceadd',
+                loadComponent: () => import('../features/SaleModule/POSInvoice/POSAddUpdate/posadd-update.component').then(m => m.POSAddUpdateComponent)
+            },
+            {
+                path: 'posinvoiceedit/:id',
+                loadComponent: () => import('../features/SaleModule/POSInvoice/POSAddUpdate/posadd-update.component').then(m => m.POSAddUpdateComponent)
+            },
+            {
+                path: 'posinvoicelist',
+                loadComponent: () => import('../features/SaleModule/POSInvoice/POSList/poslist.component').then(m => m.POSListComponent)
+            },
+            {
+                path: 'salesmenadd',
+                loadComponent: () => import('../features/SaleModule/SalesMen/SalesMenAddUpdate/sales-men-add-update.component').then(m => m.SalesMenAddUpdateComponent)
+            },
+            {
+                path: 'salesmenedit/:id',
+                loadComponent: () => import('../features/SaleModule/SalesMen/SalesMenAddUpdate/sales-men-add-update.component').then(m => m.SalesMenAddUpdateComponent)
+            },
+            {
+                path: 'salesmenlist',
+                loadComponent: () => import('../features/SaleModule/SalesMen/SalesMenList/sales-men-list.component').then(m => m.SalesMenListComponent)
+            },
+
 
             {
                 path: '',
