@@ -2,6 +2,7 @@ import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core'
 import { DataLayerService } from './data-layer.service';
 import { GetUserNotifications, NotificationEnvelope } from '../Models/Notification.model';
 import { Subject } from 'rxjs';
+import { LayoutFormDto, LayoutFormRequestDto } from '../Models/ClientSetting.model';
 
 @Injectable({
   providedIn: 'root',
@@ -21,15 +22,14 @@ export class NotificationService {
     this.notifications().filter(n => !n.isRead).length
   );
 
-  //Get All Notifications
-  getUserNotifications(): void {
-    this.dataService.getAllSimple<GetUserNotifications>('Notification/GetAll').subscribe({
-      next: (data) => {
-        this.notifications.set(data ?? []);
-      }
-    })
+  // notification.service.ts
+  getLayoutForm(request: LayoutFormRequestDto) {
+    return this.dataService.getAllPost<LayoutFormDto, LayoutFormRequestDto>('ClientSetting/GetLayoutForm', request);
   }
 
+  setNotifications(data: GetUserNotifications[]): void {
+    this.notifications.set(data ?? []);
+  }
   //Delete All Notifications
   deleteAllNotifications(): void {
     this.dataService.deleteAll<void>('Notification/DeleteAll').subscribe({

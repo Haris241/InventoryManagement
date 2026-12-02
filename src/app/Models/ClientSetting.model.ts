@@ -1,3 +1,5 @@
+import { GetUserNotifications } from "./Notification.model";
+
 export interface ClientSettingGetDTO {
     id: string;
     name: string;
@@ -62,4 +64,18 @@ export enum AccountMappingKey {
     // Expense
     InventoryAdjustment = 9
 
+}
+export interface InventoryRouteSettingsDto {
+    enableDemand: boolean;
+    enableGateEntry: boolean;
+    enableGRN: boolean;
+    enableOutwardGatePass: boolean;
+    enableInternalMovement: boolean;
+}
+export interface LayoutFormRequestDto {
+    inventoryRoutes?: boolean;
+}
+export interface LayoutFormDto {
+    notifications: GetUserNotifications[];
+    inventoryRoutes?: InventoryRouteSettingsDto;
 }

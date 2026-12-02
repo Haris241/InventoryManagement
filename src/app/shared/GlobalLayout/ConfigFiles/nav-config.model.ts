@@ -1,3 +1,5 @@
+import { LayoutFormDto, LayoutFormRequestDto } from "../../../Models/ClientSetting.model";
+
 export interface NavChild {
     label: string;
     route: string;
@@ -16,4 +18,5 @@ export interface NavGroup {
 export interface ModuleLayoutConfig {
     moduleLabel: string;
     menuGroups: NavGroup[];
+    moduleSettingsKey?: keyof LayoutFormRequestDto & keyof LayoutFormDto;
 }
