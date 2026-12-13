@@ -218,10 +218,31 @@ label.required::after {
 }
 
 .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
   font-size: 22px;
   vertical-align: middle;
   color: var(--icon-color, var(--White));
 
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+
+  /* Hide ligature text until the font is loaded */
+  opacity: 0;
+  width: 1em;
+  /* reserves the icon's space so layout doesn't jump */
+  overflow: hidden;
+}
+
+html.icons-ready .material-symbols-outlined {
+  opacity: 1;
 }
 
 /* Hidding Spinner Arrows */
