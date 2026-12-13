@@ -46,6 +46,7 @@ export const REPORT_CONFIG: ModuleReports[] = [
                 reports: [
                     { title: 'Stock Ledger', route: 'stockLedger' },
                     { title: 'Current Stock', route: 'currentStock' },
+                    { title: 'Warehouse-wise Stock', route: 'warehouseStock' },
                     { title: 'Stock Valuation', route: 'stockValuation' },
                     { title: 'Stock Aging', route: 'stockAging' },
                     { title: 'Slow & Non-Moving Stock', route: 'slowMovingStock' },
@@ -79,6 +80,35 @@ export const REPORT_CONFIG: ModuleReports[] = [
                     { title: 'Stock Reconciliation', route: 'stockReconciliation' },
                     { title: 'Negative Stock Report', route: 'negativeStock' },
                     { title: 'Pending Transactions', route: 'pendingTransactions' }
+                ]
+            }
+        ]
+    },
+    {
+        module: 'Sales',
+        sections: [
+            {
+                heading: 'Sales Reports',
+                reports: [
+                    { title: 'Sales Analysis', route: 'salesAnalysis' },
+                    { title: 'Sales Register', route: 'salesRegister' },
+                    { title: 'POS Sales Summary', route: 'posSalesSummary' },
+                    { title: 'Gross Profit Analysis', route: 'grossProfitAnalysis' }
+                ]
+            },
+            {
+                heading: 'Order & Return Reports',
+                reports: [
+                    { title: 'Sale Order Outstanding', route: 'saleOrderOutstanding' },
+                    { title: 'Sales Return Analysis', route: 'salesReturnAnalysis' },
+                    { title: 'Pending Sales Transactions', route: 'pendingSalesTransactions' }
+                ]
+            },
+            {
+                heading: 'Customer Reports',
+                reports: [
+                    { title: 'Customer Sales Summary', route: 'customerSalesSummary' },
+                    { title: 'Inactive Customers', route: 'inactiveCustomers' }
                 ]
             }
         ]
