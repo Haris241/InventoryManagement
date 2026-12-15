@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { SALES_LAYOUT_CONFIG } from '../shared/GlobalLayout/ConfigFiles/sale-layout.config';
+import { salesReportsRoutes } from './sales-reports.routes';
 export const salesRoutes: Routes = [
     {
         path: 'Sales',
@@ -10,11 +11,7 @@ export const salesRoutes: Routes = [
                 path: 'salesdashboard',
                 loadComponent: () => import('../features/SaleModule/SaleDashboard/sale-dashboard.component').then(m => m.SaleDashboardComponent)
             },
-            {
-                path: 'salesReports',
-                data: { module: 'Sales' },
-                loadComponent: () => import('../shared/report-layout/report-layout.component').then(m => m.ReportLayoutComponent)
-            },
+            ...salesReportsRoutes,
             {
                 path: 'customerAdd',
                 loadComponent: () => import('../features/SaleModule/Customer/CustomerAddUpdate/customer-add-update.component').then(m => m.CustomerAddUpdateComponent)
