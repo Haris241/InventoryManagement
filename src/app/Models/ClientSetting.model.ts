@@ -25,9 +25,25 @@ export interface InventoryWorkflowDto {
     postingPoint: VoucherPostingPoint;
 
 }
+export enum PakistanProvince {
+    Punjab = 1,
+    Sindh = 2,
+    KhyberPakhtunkhwa = 3,
+    Balochistan = 4,
+    Islamabad = 5,
+    Ajk = 6,
+    GilgitBaltistan = 7
+}
+
 export interface SalesWorkflowDto {
     id: string;
     enableNegativeStock: boolean;
+    enableEInvoice: boolean;
+    fbrBearerToken: string;
+    ntnOrCnic: string;
+    businessName: string;
+    province: PakistanProvince | null;
+    address: string;
 }
 export enum VoucherPostingPoint {
     PurchaseOrder,

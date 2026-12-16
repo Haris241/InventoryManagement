@@ -12,7 +12,7 @@ import { FieldErrorSComponent } from '../../../../shared/field-error-s/field-err
 import { AutoDropdown } from '../../../../Models/Pagination.model';
 import { BaseApiService } from '../../../../services/base-api.service';
 import { enumToOptions } from '../../../../shared/Utility';
-import { AttributeDefinitionDropdown, ProductAttributeValueDto, ProductDTO, ProductType, ProductVariantDto, UOM, WareHouseStockDto } from '../../../../Models/Inventory/Product.model';
+import { AttributeDefinitionDropdown, FbrSaleType, ProductAttributeValueDto, ProductDTO, ProductType, ProductVariantDto, UOM, WareHouseStockDto } from '../../../../Models/Inventory/Product.model';
 import { FormDataService } from '../../../../services/formData.service';
 import { ProductService } from '../../../../services/Inventory/product.service';
 import { ProductSearchService } from '../../../../services/Inventory/ProductSearch.service';
@@ -45,6 +45,8 @@ export class AddProductComponent implements OnInit {
   errors = signal<string[]>([]);
   uomList = signal(enumToOptions(UOM, true));
   productTypes = signal(enumToOptions(ProductType, true));
+  fbrSaleTypes = signal(enumToOptions(FbrSaleType, true));
+  enableEInvoice = signal<boolean>(false);
   isEditMode = signal<boolean>(false);
   existingVariantIds = signal<string[]>([]);
   variantImagePreviews = signal<Record<number, string>>({});
@@ -74,6 +76,13 @@ export class AddProductComponent implements OnInit {
     required(schema.productType, { message: 'Product Type is required' });
     required(schema.productCategoryId, { message: 'Category is required' });
     validate(schema.taxRate, ({ value }) => validateDecimalPlaces(value()));
+    validate(schema.hsCode, ({ value }) => {
+      if (this.enableEInvoice() && !value()?.trim()) {
+        return { kind: 'required', message: 'HS Code is required when E-Invoice is enabled' };
+      }
+      return null;
+    });
+    validate(schema.fixedNotifiedValueOrRetailPrice, ({ value }) => validateDecimalPlaces(value()));
 
     applyEach(schema.variants, (variant) => {
       required(variant.sku, { message: 'SKU is required', });
@@ -290,6 +299,15 @@ export class AddProductComponent implements OnInit {
     //Filters empty Attributes
     const payload: ProductDTO = {
       ...formvalue,
+      ...(this.enableEInvoice()
+        ? {}
+        : {
+            fbrSaleType: null,
+            sroScheduleNo: null as unknown as string,
+            sroItemSerialNo: null as unknown as string,
+            fixedNotifiedValueOrRetailPrice: null
+          }),
+
       variants: formvalue.variants.map(variant => ({
         ...variant,
         attributeValues: (variant.attributeValues ?? [])
@@ -341,6 +359,7 @@ export class AddProductComponent implements OnInit {
           this.productCategories.set(res.categories);
           this.brands.set(res.brands);
           this.attributeDefinitions.set(res.attributeDefinitions);
+          this.enableEInvoice.set(res.enableEInvoice ?? false);
         },
         error: (err) => {
           this.base.handleError(err, err.error?.message);
@@ -353,7 +372,13 @@ export class AddProductComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data) => {
-          this.productModel.set(data);
+          this.productModel.set({
+            ...this.productService.createDefaultProduct(),
+            ...data,
+            hsCode: data.hsCode ?? '',
+            sroScheduleNo: data.sroScheduleNo ?? '',
+            sroItemSerialNo: data.sroItemSerialNo ?? ''
+          });
           const previews: Record<number, string> = {};
 
           data.variants.forEach((variant, index) => {

@@ -16,6 +16,84 @@
                 Stock</label>
         </div>
 
+        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
+            <input id="enableEInvoice" type="checkbox" [formField]="salesWorkflowForm.enableEInvoice"
+                class="w-auto" />
+            <label for="enableEInvoice" class="mb-0 !text-lg font-medium gradient-heading">Enable E-Invoice</label>
+        </div>
+
+        @if (salesWorkflowModel().enableEInvoice) {
+        <div class="w-full mt-4 mb-2">
+            <h4 class="text-lg font-semibold mb-2">
+                <span class="gradient-heading">FBR E-Invoice Seller Details</span>
+            </h4>
+            <hr class="second-color mb-4">
+        </div>
+
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-3">
+            <!-- Business Name -->
+            <div>
+                <p-floatLabel variant="on">
+                    <input pInputText pSize="small" id="businessName" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesWorkflowForm.businessName" />
+                    <label for="businessName" class="required">Business Name</label>
+                </p-floatLabel>
+                <app-field-errorS [field]="salesWorkflowForm.businessName" [submit]="formSubmitted()"
+                    [backendErrors]="backendErrors()">
+                </app-field-errorS>
+            </div>
+
+            <!-- NTN or CNIC -->
+            <div>
+                <p-floatLabel variant="on">
+                    <input pInputText pSize="small" id="ntnOrCnic" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesWorkflowForm.ntnOrCnic" />
+                    <label for="ntnOrCnic" class="required">NTN / CNIC (7-digit NTN or 13-digit CNIC)</label>
+                </p-floatLabel>
+                <app-field-errorS [field]="salesWorkflowForm.ntnOrCnic" [submit]="formSubmitted()"
+                    [backendErrors]="backendErrors()">
+                </app-field-errorS>
+            </div>
+
+            <!-- Province -->
+            <div>
+                <p-floatLabel variant="on">
+                    <p-select id="province" [(ngModel)]="salesWorkflowModel().province" [ngModelOptions]="{standalone: true}"
+                        (ngModelChange)="updateField('province', $event)" [options]="provinceList()" optionLabel="name"
+                        optionValue="value" class="w-full" [showClear]="true" [filter]="true" filterBy="name" />
+                    <label for="province" class="required">Province</label>
+                </p-floatLabel>
+                <app-field-errorS [field]="salesWorkflowForm.province" [submit]="formSubmitted()"
+                    [backendErrors]="backendErrors()">
+                </app-field-errorS>
+            </div>
+
+            <!-- FBR Bearer Token -->
+            <div>
+                <p-floatLabel variant="on">
+                    <input pInputText pSize="small" id="fbrBearerToken" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesWorkflowForm.fbrBearerToken" />
+                    <label for="fbrBearerToken" class="required">FBR Bearer Token</label>
+                </p-floatLabel>
+                <app-field-errorS [field]="salesWorkflowForm.fbrBearerToken" [submit]="formSubmitted()"
+                    [backendErrors]="backendErrors()">
+                </app-field-errorS>
+            </div>
+
+            <!-- Address -->
+            <div class="md:col-span-2">
+                <p-floatLabel variant="on">
+                    <input pInputText pSize="small" id="address" autocomplete="off" type="text" class="w-full"
+                        [formField]="salesWorkflowForm.address" />
+                    <label for="address" class="required">Address</label>
+                </p-floatLabel>
+                <app-field-errorS [field]="salesWorkflowForm.address" [submit]="formSubmitted()"
+                    [backendErrors]="backendErrors()">
+                </app-field-errorS>
+            </div>
+        </div>
+        }
+
 
         <!-- Errors -->
         <div class="w-full mt-3">

@@ -113,6 +113,18 @@
             </p-floatLabel>
           </div>
 
+          <!-- HS Code (always visible, required when enableEInvoice is true) -->
+          <div class="field-item">
+            <p-floatLabel variant="on">
+              <input pInputText pSize="small" id="hsCode" autocomplete="off" type="text" class="w-full"
+                [formField]="productForm.hsCode">
+              <label for="hsCode" [class.required]="enableEInvoice()">HS Code</label>
+            </p-floatLabel>
+            <app-field-errorS [field]="productForm.hsCode" [submit]="formSubmitted()"
+              [backendErrors]="backendErrors()">
+            </app-field-errorS>
+          </div>
+
           <!-- Active (Edit Mode Only) -->
           @if(isEditMode()){
           <div class="field-item flex items-center gap-2">
@@ -124,6 +136,72 @@
         </div>
       </div>
     </div>
+
+    <!-- ===== FBR E-INVOICE DETAILS CARD (Only when enableEInvoice is true) ===== -->
+    @if(enableEInvoice()){
+    <div class="section-card w-full mb-5">
+      <div class="section-card-header">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span>FBR E-Invoice Details</span>
+      </div>
+      <div class="section-card-body">
+        <div class="fields-grid">
+
+          <!-- FBR Sale Type -->
+          <div class="field-item">
+            <p-floatLabel variant="on">
+              <p-select id="fbrSaleType" [(ngModel)]="productModel().fbrSaleType" [ngModelOptions]="{standalone: true}"
+                (ngModelChange)="updateField('fbrSaleType', $event)" [options]="fbrSaleTypes()" optionLabel="name"
+                optionValue="value" class="w-full" [showClear]="true" [filter]="true" filterBy="name" />
+              <label for="fbrSaleType">FBR Sale Type</label>
+            </p-floatLabel>
+            <app-field-errorS [field]="productForm.fbrSaleType" [submit]="formSubmitted()"
+              [backendErrors]="backendErrors()">
+            </app-field-errorS>
+          </div>
+
+          <!-- SRO Schedule No -->
+          <div class="field-item">
+            <p-floatLabel variant="on">
+              <input pInputText pSize="small" id="sroScheduleNo" autocomplete="off" type="text" class="w-full"
+                [formField]="productForm.sroScheduleNo">
+              <label for="sroScheduleNo">SRO Schedule No</label>
+            </p-floatLabel>
+            <app-field-errorS [field]="productForm.sroScheduleNo" [submit]="formSubmitted()"
+              [backendErrors]="backendErrors()">
+            </app-field-errorS>
+          </div>
+
+          <!-- SRO Item Serial No -->
+          <div class="field-item">
+            <p-floatLabel variant="on">
+              <input pInputText pSize="small" id="sroItemSerialNo" autocomplete="off" type="text" class="w-full"
+                [formField]="productForm.sroItemSerialNo">
+              <label for="sroItemSerialNo">SRO Item Serial No</label>
+            </p-floatLabel>
+            <app-field-errorS [field]="productForm.sroItemSerialNo" [submit]="formSubmitted()"
+              [backendErrors]="backendErrors()">
+            </app-field-errorS>
+          </div>
+
+          <!-- Fixed Notified Value / Retail Price -->
+          <div class="field-item">
+            <p-floatLabel variant="on">
+              <input pInputText pSize="small" id="fixedNotifiedValueOrRetailPrice" autocomplete="off" type="number"
+                class="w-full" [(ngModel)]="productModel().fixedNotifiedValueOrRetailPrice"
+                [ngModelOptions]="{standalone: true}"
+                (ngModelChange)="updateField('fixedNotifiedValueOrRetailPrice', $event)">
+              <label for="fixedNotifiedValueOrRetailPrice">Fixed Notified Value / Retail Price</label>
+            </p-floatLabel>
+            <app-field-errorS [field]="productForm.fixedNotifiedValueOrRetailPrice" [submit]="formSubmitted()"
+              [backendErrors]="backendErrors()">
+            </app-field-errorS>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    }
 
     <!-- ===== VARIANTS SECTION HEADER ===== -->
     <div class="variants-section-header w-full mb-3">

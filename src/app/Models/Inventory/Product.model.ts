@@ -13,6 +13,11 @@ export interface ProductDTO {
     productCategoryName?: string;
     brandId: number | null;
     brandName?: string;
+    hsCode: string;
+    fbrSaleType: FbrSaleType | null;
+    sroScheduleNo: string;
+    sroItemSerialNo: string;
+    fixedNotifiedValueOrRetailPrice: number | null;
     variants: ProductVariantDto[];
 }
 
@@ -110,10 +115,38 @@ export interface AttributeValueOption {
     code: string;
 }
 
+export enum FbrSaleType {
+    GoodsAtStandardRate = 1,
+    ThirdScheduleGoods = 2,
+    GoodsAtReducedRate = 3,
+    ExemptGoods = 4,
+    GoodsAtZeroRate = 5,
+    SteelMeltingAndReRolling = 6,
+    ShipBreaking = 7,
+    CottonGinners = 8,
+    TelecommunicationServices = 9,
+    TollManufacturing = 10,
+    PetroleumProducts = 11,
+    ElectricitySupplyToRetailers = 12,
+    GasToCngStations = 13,
+    MobilePhones = 14,
+    ProcessingOrConversionOfGoods = 15,
+    GoodsFedInStMode = 16,
+    ServicesFedInStMode = 17,
+    Services = 18,
+    ElectricVehicle = 19,
+    CementOrConcreteBlock = 20,
+    PotassiumChlorate = 21,
+    CngSales = 22,
+    Sro297Goods = 23,
+    NonAdjustableSupplies = 24
+}
+
 export interface ProductFormLookups {
     warehouses: AutoDropdown[];
     categories: AutoDropdown[];
     brands: AutoDropdown[];
     attributeDefinitions: AttributeDefinitionDropdown[];
+    enableEInvoice: boolean;
 }
 

@@ -43,6 +43,8 @@ export class ProductService {
       productName: '', productNumber: '', productDescription: '',
       uom: null, productType: null, taxRate: 0, isActive: true,
       productCategoryId: null, brandId: null,
+      hsCode: '', fbrSaleType: null, sroScheduleNo: '',
+      sroItemSerialNo: '', fixedNotifiedValueOrRetailPrice: null,
       variants: [this.createDefaultVariant()]
     };
   }
