@@ -26,61 +26,92 @@
         </div>
 
 
-        <div class="lg:w-1/4 w-full mb-3">
-            <p-floatLabel variant="on">
-                <div class="lg:w-8/12 w-full">
+        <div class="w-full mb-4">
+            <div class="w-full sm:w-80">
+                <p-floatLabel variant="on">
                     <p-select [(ngModel)]="inventoryWorkflowModel().postingPoint" [ngModelOptions]="{standalone: true}"
                         (ngModelChange)="updateField('postingPoint',$event)" [options]="postingPointList()"
                         optionLabel="name" optionValue="value" class="w-full" />
                     <label for="postingPoint" class="required">Voucher Posting Point</label>
-                </div>
-            </p-floatLabel>
-            <app-field-errorS [field]="inventoryWorkflowForm.postingPoint" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
+                </p-floatLabel>
+                <app-field-errorS [field]="inventoryWorkflowForm.postingPoint" [submit]="formSubmitted()"
+                    [backendErrors]="backendErrors()">
+                </app-field-errorS>
+            </div>
+        </div>
 
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableDemand" type="checkbox" [formField]="inventoryWorkflowForm.enableDemand" class="w-auto" />
-            <label for="enableDemand" class="mb-0 !text-lg font-medium gradient-heading">Enable Purchase
-                Requisition</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableGateEntry" type="checkbox" [formField]="inventoryWorkflowForm.enableGateEntry"
-                class="w-auto" />
-            <label for="enableGateEntry" class="mb-0 !text-lg font-medium gradient-heading">Enable Gate Entry</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableGRN" type="checkbox" [formField]="inventoryWorkflowForm.enableGRN" class="w-auto" />
-            <label for="enableGRN" class="mb-0 !text-lg font-medium gradient-heading">Enable GRN</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableOutwardGatePass" type="checkbox" [formField]="inventoryWorkflowForm.enableOutwardGatePass"
-                class="w-auto" />
-            <label for="enableOutwardGatePass" class="mb-0 !text-lg font-medium gradient-heading">Enable Outward Gate
-                Pass</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableInternalMovement" type="checkbox"
-                [formField]="inventoryWorkflowForm.enableInternalMovement" class="w-auto" />
-            <label for="enableInternalMovement" class="mb-0 !text-lg font-medium gradient-heading">Enable Internal
-                Movement</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="requirePOForGRN" type="checkbox" [formField]="inventoryWorkflowForm.requirePOForGRN"
-                class="w-auto" />
-            <label for="requirePOForGRN" class="mb-0 !text-lg font-medium gradient-heading">Require PO For GRN</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableBarcode" type="checkbox" [formField]="inventoryWorkflowForm.enableBarcode"
-                class="w-auto" />
-            <label for="enableBarcode" class="mb-0 !text-lg font-medium gradient-heading">Enable Barcode</label>
-        </div>
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableWarehouseLocations" type="checkbox"
-                [formField]="inventoryWorkflowForm.enableWareHouseLocations" class="w-auto" />
-            <label for="enableWarehouseLocations" class="mb-0 !text-lg font-medium gradient-heading">Enable Warehouse
-                Locations</label>
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+            <label for="enableDemand" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Purchase Requisition</div>
+                    <div class="text-xs text-zinc-400 truncate">Require demand approval before purchasing</div>
+                </div>
+                <input id="enableDemand" type="checkbox" [formField]="inventoryWorkflowForm.enableDemand" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="enableGateEntry" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Gate Entry</div>
+                    <div class="text-xs text-zinc-400 truncate">Log inward vehicle &amp; delivery arrivals</div>
+                </div>
+                <input id="enableGateEntry" type="checkbox" [formField]="inventoryWorkflowForm.enableGateEntry" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="enableGRN" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable GRN</div>
+                    <div class="text-xs text-zinc-400 truncate">Record Goods Received Notes on delivery</div>
+                </div>
+                <input id="enableGRN" type="checkbox" [formField]="inventoryWorkflowForm.enableGRN" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="enableOutwardGatePass" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Outward Gate Pass</div>
+                    <div class="text-xs text-zinc-400 truncate">Track outgoing stock &amp; dispatches</div>
+                </div>
+                <input id="enableOutwardGatePass" type="checkbox" [formField]="inventoryWorkflowForm.enableOutwardGatePass" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="enableInternalMovement" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Internal Movement</div>
+                    <div class="text-xs text-zinc-400 truncate">Allow stock transfers between warehouses</div>
+                </div>
+                <input id="enableInternalMovement" type="checkbox" [formField]="inventoryWorkflowForm.enableInternalMovement" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="requirePOForGRN" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Require PO For GRN</div>
+                    <div class="text-xs text-zinc-400 truncate">Enforce Purchase Order link on GRN</div>
+                </div>
+                <input id="requirePOForGRN" type="checkbox" [formField]="inventoryWorkflowForm.requirePOForGRN" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="enableBarcode" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Barcode</div>
+                    <div class="text-xs text-zinc-400 truncate">Use barcode scanning across inventory</div>
+                </div>
+                <input id="enableBarcode" type="checkbox" [formField]="inventoryWorkflowForm.enableBarcode" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
+
+            <label for="enableWarehouseLocations" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Warehouse Locations</div>
+                    <div class="text-xs text-zinc-400 truncate">Track bin, rack &amp; shelf locations</div>
+                </div>
+                <input id="enableWarehouseLocations" type="checkbox" [formField]="inventoryWorkflowForm.enableWareHouseLocations" class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
         </div>
 
         <!-- Errors -->

@@ -1,52 +1,61 @@
-<div class="w-full flex flex-col px-4 py-8 modules-page-background">
+<div class="modules-page min-h-dvh w-full px-4 py-10 sm:py-14 flex flex-col justify-center">
+  <div class="w-full max-w-5xl mx-auto">
 
-    <!-- Header Section -->
-    <div class="text-center mb-10 md:mb-12 flex justify-center">
-        <div class="animated-border-box">
-            <h1 class="page-heading">Select a Module</h1>
-            <p class="page-subline">Choose your workspace and start managing efficiently</p>
-        </div>
+    <!-- Animated Header -->
+    <div class="text-center mb-10 sm:mb-12 flex justify-center">
+      <div class="animated-border-box">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">Select a Module</h1>
+        <p class="text-xs sm:text-sm text-zinc-400">Choose your workspace and start managing efficiently</p>
+      </div>
     </div>
 
-    <!-- Module Grid (CENTERED FIX) -->
-    <div class="w-full max-w-6xl mx-auto
-           grid gap-6 place-items-center
-           [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]">
-        <!-- Module Card -->
-        <div class="module-card w-full max-w-sm cursor-pointer" routerLink="/Accounts/accountdashboard">
-            <span class="material-symbols-outlined module-icon">
-                account_balance
-            </span>
-            <h3 class="module-title">Accounts</h3>
-            <p class="module-desc">Manage financial records and transactions</p>
-        </div>
+    <!-- Responsive Module Grid (3 cols desktop, 2 cols tablet, 1 col mobile) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
 
-        <!-- Module Card -->
-        <div class="module-card w-full max-w-sm cursor-pointer" routerLink="/Inventory/dashboard">
-            <span class="material-symbols-outlined module-icon">
-                inventory_2
-            </span>
-            <h3 class="module-title">Inventory</h3>
-            <p class="module-desc">Track stock, items, and warehouses</p>
+      <a class="module-tile" routerLink="/Accounts/accountdashboard">
+        <div class="flex items-center justify-between mb-4">
+          <div class="module-icon-badge">
+            <span class="material-symbols-outlined">account_balance</span>
+          </div>
+          <span class="material-symbols-outlined module-arrow">arrow_forward</span>
         </div>
+        <h3 class="text-lg font-semibold text-white mb-1">Accounts</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Manage financial records and transactions</p>
+      </a>
 
-        <!-- Module Card -->
-        <div class="module-card w-full max-w-sm cursor-pointer" routerLink="/Sales/salesdashboard">
-            <span class="material-symbols-outlined module-icon">
-                point_of_sale
-            </span>
-            <h3 class="module-title">Sales</h3>
-            <p class="module-desc">Manage sales and grow revenue effortlessly</p>
+      <a class="module-tile" routerLink="/Inventory/dashboard">
+        <div class="flex items-center justify-between mb-4">
+          <div class="module-icon-badge">
+            <span class="material-symbols-outlined">inventory_2</span>
+          </div>
+          <span class="material-symbols-outlined module-arrow">arrow_forward</span>
         </div>
+        <h3 class="text-lg font-semibold text-white mb-1">Inventory</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Track stock, items, and warehouses</p>
+      </a>
 
-        <!-- Module Card -->
-        <div class="module-card w-full max-w-sm cursor-pointer" routerLink="/Setting/clientSetting">
-            <span class="material-symbols-outlined module-icon">
-                settings
-            </span>
-            <h3 class="module-title">Setting</h3>
-            <p class="module-desc">Manage settings and configurations</p>
+      <a class="module-tile" routerLink="/Sales/salesdashboard">
+        <div class="flex items-center justify-between mb-4">
+          <div class="module-icon-badge">
+            <span class="material-symbols-outlined">point_of_sale</span>
+          </div>
+          <span class="material-symbols-outlined module-arrow">arrow_forward</span>
         </div>
+        <h3 class="text-lg font-semibold text-white mb-1">Sales</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Manage sales and grow revenue effortlessly</p>
+      </a>
+
+      <a class="module-tile" routerLink="/Setting/clientSetting">
+        <div class="flex items-center justify-between mb-4">
+          <div class="module-icon-badge">
+            <span class="material-symbols-outlined">settings</span>
+          </div>
+          <span class="material-symbols-outlined module-arrow">arrow_forward</span>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-1">Setting</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Manage settings and configurations</p>
+      </a>
 
     </div>
+  </div>
 </div>

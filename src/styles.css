@@ -497,6 +497,67 @@ input[type="number"] {
   }
 }
 
+/* Toggle Card & Pure CSS Switch */
+.toggle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--InputBackground);
+  border: 1px solid var(--Outline);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle-card:hover {
+  border-color: color-mix(in srgb, var(--MainColour) 55%, transparent);
+}
+
+.toggle-card:has(.toggle-input:checked) {
+  border-color: var(--MainColour);
+  background-color: color-mix(in srgb, var(--MainColour) 8%, var(--InputBackground));
+}
+
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.toggle-slider {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 22px;
+  background-color: #3f3f46;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--White);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.toggle-input:checked + .toggle-slider {
+  background-color: var(--MainColour);
+}
+
+.toggle-input:checked + .toggle-slider::after {
+  transform: translateX(18px);
+}
+
 @media screen and (max-width: 768px) {
   .p-toast {
     width: 90vw !important;

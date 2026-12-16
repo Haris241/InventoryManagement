@@ -9,16 +9,26 @@
         </div>
 
 
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableNegativeStock" type="checkbox" [formField]="salesWorkflowForm.enableNegativeStock"
-                class="w-auto" />
-            <label for="enableNegativeStock" class="mb-0 !text-lg font-medium gradient-heading">Enable Negative
-                Stock</label>
-        </div>
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+            <label for="enableNegativeStock" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable Negative Stock</div>
+                    <div class="text-xs text-zinc-400 truncate">Allow sales even when stock is zero</div>
+                </div>
+                <input id="enableNegativeStock" type="checkbox" [formField]="salesWorkflowForm.enableNegativeStock"
+                    class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
 
-        <div class="lg:w-1/4 w-full mb-3 flex items-center gap-2">
-            <input id="enableEInvoice" type="checkbox" [formField]="salesWorkflowForm.enableEInvoice" class="w-auto" />
-            <label for="enableEInvoice" class="mb-0 !text-lg font-medium gradient-heading">Enable E-Invoice</label>
+            <label for="enableEInvoice" class="toggle-card">
+                <div class="min-w-0">
+                    <div class="text-sm font-semibold gradient-heading">Enable E-Invoice</div>
+                    <div class="text-xs text-zinc-400 truncate">Integrate FBR digital invoicing on sales</div>
+                </div>
+                <input id="enableEInvoice" type="checkbox" [formField]="salesWorkflowForm.enableEInvoice"
+                    class="toggle-input" />
+                <span class="toggle-slider"></span>
+            </label>
         </div>
 
         @if (salesWorkflowModel().enableEInvoice) {
