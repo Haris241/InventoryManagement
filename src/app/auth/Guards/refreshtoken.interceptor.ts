@@ -50,13 +50,13 @@ export function refreshtokenInterceptor(req: HttpRequest<unknown>, next: HttpHan
                     refreshTokenSubject.next(null);
 
                     return auth.refreshtoken().pipe(
+                        catchError(err => handleRefreshFailure(auth, msg, err)),
                         switchMap(res => {
                             const newTokenString = typeof res === 'string' ? res : (res as any)?.accessToken;
                             isRefreshing = false;
                             refreshTokenSubject.next(newTokenString);
                             return next(attachToken(req, newTokenString));
-                        }),
-                        catchError(err => handleRefreshFailure(auth, msg, err))
+                        })
                     );
                 } else {
                     // A refresh is already in flight — wait for it instead of firing another one
