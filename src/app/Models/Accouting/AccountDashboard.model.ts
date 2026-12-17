@@ -1,4 +1,7 @@
 import { BalanceData } from "./AccountReports.model";
+import { DashboardSearch } from "../Common/Dashboard.model";
+
+export { DashboardDateFilter as AccountDashboardFilterType } from "../Common/Dashboard.model";
 
 export interface AccountDashBoardData {
     totalCash: BalanceData;
@@ -26,13 +29,4 @@ export interface CategoryBreakdownItem {
     amount: number;
 }
 
-export interface AccountsDashBoardSearch {
-    filterType?: AccountDashboardFilterType | null;
-    refresh?: boolean;
-}
-export enum AccountDashboardFilterType {
-    Today = 1,
-    ThisWeek = 2,
-    ThisMonth = 3,
-    SixMonth = 4
-}
+export interface AccountsDashBoardSearch extends DashboardSearch {}

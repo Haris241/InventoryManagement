@@ -96,7 +96,7 @@ export class AccountDashboardComponent implements OnDestroy {
   //Model For FormData
   private readonly initialModel: AccountsDashBoardSearch = {
     refresh: false,
-    filterType: null,
+    filterType: AccountDashboardFilterType.YearToDate,
 
   };
   //Signal Model For FormData

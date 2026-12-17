@@ -1,1 +1,67 @@
-<p>sale-dashboard works!</p>
+<form (ngSubmit)="onSearch()">
+  <div class="dashboard-toolbar global-div">
+    <div class="heading-block">
+      <h3><span class="gradient-heading">Sales Dashboard</span></h3>
+      <p>Sales performance and approved invoice activity for the selected fiscal-year period.</p>
+    </div>
+    <div class="toolbar-actions">
+      <p-floatLabel variant="on">
+        <p-select [(ngModel)]="dashboardModel().filterType" [ngModelOptions]="{standalone: true}"
+          (ngModelChange)="updateField('filterType', $event)" [options]="dashboardFilter()"
+          optionLabel="name" optionValue="value" class="filter-select" />
+        <label for="filterType">Period</label>
+      </p-floatLabel>
+      <button type="submit" class="global-button" [disabled]="submit()">{{ submit() ? 'Processing...' : 'Apply' }}</button>
+      <button type="button" class="blog-button refresh-button" (click)="refreshData()" [disabled]="submit()">
+        <span class="material-symbols-outlined">refresh</span>Refresh
+      </button>
+    </div>
+  </div>
+</form>
+
+@if (dashboardData(); as data) {
+  <section class="dashboard-cards-grid">
+    @for (card of summaryCards(); track card.title) {
+      <article class="summary-card" [class]="card.accent">
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">{{ card.icon }}</span></div>
+          <span class="card-title">{{ card.title }}</span>
+        </div>
+        <div class="card-amount">{{ card.value | number:'1.0-2' }}</div>
+      </article>
+    }
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="panel chart-panel">
+      <div class="panel-title"><span class="material-symbols-outlined">show_chart</span>Sales and returns trend</div>
+      <p class="panel-note">Sales and invoice-backed returns are shown separately; net sales is gross sales less returns.</p>
+      <div class="chart-container"><canvas #trendChart></canvas></div>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="panel-title"><span class="material-symbols-outlined">leaderboard</span>Top products by invoice line amount</div>
+      <p class="panel-note">Approved invoice line totals before returns and header-level adjustments.</p>
+      @if (data.topProductsByLineAmount.length) {
+        <div class="product-list">
+          @for (product of data.topProductsByLineAmount; track product.productId; let i = $index) {
+            <div class="product-row">
+              <span class="rank">{{ i + 1 }}</span>
+              <div class="product-main">
+                <span class="product-name">{{ product.productName }}</span>
+                <span class="product-quantity">Qty {{ product.quantity | number:'1.0-2' }}</span>
+              </div>
+              <span class="product-value">{{ product.salesAmount | number:'1.2-2' }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">No approved invoice lines found for this period.</div>
+      }
+      <div class="backlog-note">
+        <span class="material-symbols-outlined">info</span>
+        Open order backlog is current and independent of the selected period. Its value is an estimate based on remaining line quantities.
+      </div>
+    </section>
+  </div>
+}

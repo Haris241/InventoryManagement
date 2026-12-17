@@ -1,21 +1,62 @@
-<h1 class="text-center text-3xl font-semibold second-color">Inventory Dashboard</h1>
-<div class="flex flex-wrap justify-around mt-4">
-    <div class="w-1/2 md:w-1/4">
-        <div class="card">
-            <h3>Total Products</h3>
-            <p>10</p>
-        </div>
+<form (ngSubmit)="onSearch()">
+  <div class="dashboard-toolbar global-div">
+    <div class="heading-block">
+      <h3><span class="gradient-heading">Inventory Dashboard</span></h3>
+      <p>Current stock position and stock movements for the selected fiscal-year period.</p>
     </div>
-    <div class="w-1/2 md:w-1/4">
-        <div class="card">
-            <h3>Low Stock </h3>
-            <p>5</p>
-        </div>
+    <div class="toolbar-actions">
+      <p-floatLabel variant="on">
+        <p-select [(ngModel)]="dashboardModel().filterType" [ngModelOptions]="{standalone: true}"
+          (ngModelChange)="updateField('filterType', $event)" [options]="dashboardFilter()"
+          optionLabel="name" optionValue="value" class="filter-select" />
+        <label for="filterType">Period</label>
+      </p-floatLabel>
+      <button type="submit" class="global-button" [disabled]="submit()">{{ submit() ? 'Processing...' : 'Apply' }}</button>
+      <button type="button" class="blog-button refresh-button" (click)="refreshData()" [disabled]="submit()">
+        <span class="material-symbols-outlined">refresh</span>Refresh
+      </button>
     </div>
-    <div class="w-1/2 md:w-1/4">
-        <div class="card">
-            <h3>Total Suppliers</h3>
-            <p>3</p>
+  </div>
+</form>
+
+@if (dashboardData(); as data) {
+  <section class="dashboard-cards-grid">
+    @for (card of summaryCards(); track card.title) {
+      <article class="summary-card" [class]="card.accent">
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">{{ card.icon }}</span></div>
+          <span class="card-title">{{ card.title }}</span>
         </div>
-    </div>
-</div>
+        <div class="card-amount">{{ card.value | number:'1.0-2' }}</div>
+      </article>
+    }
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="panel chart-panel">
+      <div class="panel-title"><span class="material-symbols-outlined">show_chart</span>Stock movement trend</div>
+      <p class="panel-note">Opening stock and adjustments are included; transfers between your own warehouses are excluded.</p>
+      <div class="chart-container"><canvas #trendChart></canvas></div>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="panel-title"><span class="material-symbols-outlined">leaderboard</span>Highest-value variants</div>
+      @if (data.highestValueVariants.length) {
+        <div class="variant-list">
+          @for (variant of data.highestValueVariants; track variant.productVariantId; let i = $index) {
+            <div class="variant-row">
+              <span class="rank">{{ i + 1 }}</span>
+              <div class="variant-main">
+                <span class="variant-name">{{ variant.productName }} · {{ variant.variantName }}</span>
+                <span class="variant-sku">{{ variant.sku }} · Qty {{ variant.quantity | number:'1.0-2' }}</span>
+              </div>
+              <span class="variant-value">{{ variant.stockValue | number:'1.2-2' }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">No stock snapshot variants found.</div>
+      }
+    </section>
+  </div>
+}
