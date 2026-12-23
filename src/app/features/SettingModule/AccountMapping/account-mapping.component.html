@@ -50,8 +50,40 @@
                     <label for="inputTaxAccount">Input Tax Account</label>
                 </div>
             </p-floatLabel>
-
         </div>
+
+        <!-- Cash Account (Key: 10) -->
+        <div class="lg:w-1/4 w-full mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-10/12 w-full">
+                    <p-autoComplete [ngModel]="selectedAccounts[AccountMappingKey.Cash]"
+                        [ngModelOptions]="{standalone: true}"
+                        (ngModelChange)="onAccountSelect(AccountMappingKey.Cash, $event)"
+                        (completeMethod)="SearchDropDown($event, cashAccountSearch.searchterm)" inputId="Cash"
+                        optionLabel="name" [dropdown]="true" [suggestions]="cashAccountSearch.result()"
+                        [showClear]="true" class="w-full">
+                    </p-autoComplete>
+                    <label for="inputTaxAccount">Cash Account (For POS Invoice)</label>
+                </div>
+            </p-floatLabel>
+        </div>
+        <!-- Bank Account (Key: 10) -->
+        <div class="lg:w-1/4 w-full mb-3">
+            <p-floatLabel variant="on">
+                <div class="lg:w-10/12 w-full">
+                    <p-autoComplete [ngModel]="selectedAccounts[AccountMappingKey.Bank]"
+                        [ngModelOptions]="{standalone: true}"
+                        (ngModelChange)="onAccountSelect(AccountMappingKey.Bank, $event)"
+                        (completeMethod)="SearchDropDown($event, bankAccountSearch.searchterm)" inputId="Bank"
+                        optionLabel="name" [dropdown]="true" [suggestions]="bankAccountSearch.result()"
+                        [showClear]="true" class="w-full">
+                    </p-autoComplete>
+                    <label for="inputTaxAccount">Bank Account (For POS Invoice)</label>
+                </div>
+            </p-floatLabel>
+        </div>
+
+
 
 
         <!-- ================= LIABILITY ACCOUNTS ================= -->

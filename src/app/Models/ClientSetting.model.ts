@@ -78,7 +78,12 @@ export enum AccountMappingKey {
     // Expense
     GeneralOutwardExpense = 8,
     // Expense
-    InventoryAdjustment = 9
+    InventoryAdjustment = 9,
+    // Asset with usage only Cash
+    Cash = 10,
+    // Asset with usage only Bank
+    Bank = 11
+
 
 }
 export interface InventoryRouteSettingsDto {

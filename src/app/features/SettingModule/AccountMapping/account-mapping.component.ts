@@ -30,6 +30,8 @@ export class AccountMappingComponent {
 
   // AutoComplete dropdown endpoints
   assetAccountSearch = this.pagination.autoSearchDropdown<AutoDropdown>('AccountsDropDown/AssestsAccounts');
+  cashAccountSearch = this.pagination.autoSearchDropdown<AutoDropdown>('AccountsDropDown/CashUsageAccountsList');
+  bankAccountSearch = this.pagination.autoSearchDropdown<AutoDropdown>('AccountsDropDown/BankUsageAccountsList');
   liabilityAccountSearch = this.pagination.autoSearchDropdown<AutoDropdown>('AccountsDropDown/LiabilityAccounts');
   revenueAccountSearch = this.pagination.autoSearchDropdown<AutoDropdown>('AccountsDropDown/RevenueAccounts');
   expenseAccountSearch = this.pagination.autoSearchDropdown<AutoDropdown>('AccountsDropDown/ExpenseAccounts');
@@ -47,6 +49,8 @@ export class AccountMappingComponent {
     [AccountMappingKey.OutputTaxAccount]: null,
     [AccountMappingKey.GeneralOutwardExpense]: null,
     [AccountMappingKey.InventoryAdjustment]: null,
+    [AccountMappingKey.Cash]: null,
+    [AccountMappingKey.Bank]: null,
 
   };
 
@@ -61,6 +65,9 @@ export class AccountMappingComponent {
     [AccountMappingKey.OutputTaxAccount]: { key: AccountMappingKey.OutputTaxAccount, chartOfAccountId: 0 },
     [AccountMappingKey.GeneralOutwardExpense]: { key: AccountMappingKey.GeneralOutwardExpense, chartOfAccountId: 0 },
     [AccountMappingKey.InventoryAdjustment]: { key: AccountMappingKey.InventoryAdjustment, chartOfAccountId: 0 },
+    [AccountMappingKey.Cash]: { key: AccountMappingKey.Cash, chartOfAccountId: 0 },
+    [AccountMappingKey.Bank]: { key: AccountMappingKey.Bank, chartOfAccountId: 0 },
+
 
   };
 
