@@ -1,1 +1,30 @@
-<p>inventory-workflow-doc works!</p>
+<article class="workflow-guide global-div" aria-label="Inventory workflow guide">
+  <header class="workflow-hero">
+    <div class="workflow-kicker"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>Inventory setup</div>
+    <h1><span class="gradient-heading">Configure Your Inventory Workflow</span></h1>
+    <p>Choose how purchasing, receiving, stock movement, and inventory accounting fit your business. The settings are available in <strong>Settings → Inventory Workflow</strong>.</p>
+    <a routerLink="/Setting/inventoryWorkflow" class="workflow-link">Open Inventory Workflow Settings <span class="material-symbols-outlined">arrow_forward</span></a>
+  </header>
+
+  <section aria-labelledby="inventory-flow"><h2 id="inventory-flow">How purchasing and receiving fit together</h2>
+    <p class="workflow-copy">When enabled, the usual purchasing path is a Purchase Requisition, then a Purchase Order, then Gate Entry, and finally a Goods Received Note. Each business can choose the steps it needs. Gate Entry is used to record an arriving vehicle or delivery. The GRN records the goods actually received and updates stock according to the configured posting point.</p>
+    <div class="workflow-steps"><div><b>1</b><strong>Demand</strong><span>Capture internal purchasing needs with a requisition.</span></div><div><b>2</b><strong>Order</strong><span>Approve a Purchase Order and track supplier commitments.</span></div><div><b>3</b><strong>Arrival</strong><span>Record delivery arrival with Gate Entry when enabled.</span></div><div><b>4</b><strong>Receipt</strong><span>Record received quantities on a GRN.</span></div></div>
+  </section>
+
+  <section aria-labelledby="inventory-options"><h2 id="inventory-options">What each setting controls</h2>
+    <div class="workflow-table-wrap"><table class="workflow-table"><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody>
+      <tr><td>Enable Purchase Requisition</td><td>Adds a demand step so teams can request items before purchasing.</td></tr>
+      <tr><td>Enable Gate Entry</td><td>Records incoming deliveries before they are received into stock. Gate Entry requires GRN to be enabled.</td></tr>
+      <tr><td>Enable GRN</td><td>Lets the receiving team record delivered items and quantities.</td></tr>
+      <tr><td>Require PO for GRN</td><td>Requires a Purchase Order source for GRNs, preventing standalone receiving documents.</td></tr>
+      <tr><td>Enable Outward Gate Pass</td><td>Records outgoing dispatches and stock leaving a warehouse.</td></tr>
+      <tr><td>Enable Internal Movement</td><td>Allows stock transfers between the business’s warehouses.</td></tr>
+      <tr><td>Enable Barcode</td><td>Enables barcode lookup in supported inventory forms.</td></tr>
+      <tr><td>Enable Warehouse Locations</td><td>Tracks stock at warehouse locations such as bins, racks, or shelves.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section aria-labelledby="inventory-posting"><h2 id="inventory-posting">Choose the voucher posting point</h2><p class="workflow-copy">The posting point controls where purchase accounting is recorded. Select <strong>Purchase Order</strong>, <strong>GRN</strong>, or <strong>Purchase Invoice</strong> according to when your finance team recognizes the purchase. Purchase Order posting cannot be combined with Gate Entry or GRN. GRN posting requires GRN to be enabled. Coordinate this choice with your accounting process before changing it.</p></section>
+  <aside class="workflow-callout"><span class="material-symbols-outlined" aria-hidden="true">tips_and_updates</span><p>Start with the documents your team actually uses, then enable the extra steps that add control. If you require a PO for GRN, make sure your purchase order process is enabled and established first.</p></aside>
+  <footer class="workflow-footer"><a routerLink="/Docs/SalesWorkFlowDocs">Continue to the Sales Workflow Guide <span class="material-symbols-outlined">arrow_forward</span></a></footer>
+</article>

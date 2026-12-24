@@ -11,10 +11,11 @@ import { FieldErrorSComponent } from '../../../shared/field-error-s/field-error-
 import { enumToOptions } from '../../../shared/Utility';
 import { SelectModule } from 'primeng/select';
 import { InventoryWorkflowDto, VoucherPostingPoint } from '../../../Models/ClientSetting.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-inventoryworlflow',
-  imports: [CommonModule, FormField, SelectModule, FieldErrorSComponent, FloatLabel, InputTextModule, FormsModule],
+  imports: [CommonModule, FormField, SelectModule, FieldErrorSComponent, FloatLabel, InputTextModule, FormsModule, RouterLink],
   templateUrl: './inventoryworlflow.component.html',
   styleUrl: './inventoryworlflow.component.css',
 })

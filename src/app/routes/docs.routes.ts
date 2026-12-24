@@ -36,6 +36,14 @@ export const docsRoutes: Routes = [
                 loadComponent: () => import('../Docs/Product/ProductGuide/product-guide.component').then(m => m.ProductGuideComponent)
             },
             {
+                path: 'InventoryWorkFlowDocs',
+                loadComponent: () => import('../Docs/Settings/InventoryWorkflowDoc/inventory-workflow-doc.component').then(m => m.InventoryWorkflowDocComponent)
+            },
+            {
+                path: 'SalesWorkFlowDocs',
+                loadComponent: () => import('../Docs/Settings/SalesWorkflowDoc/sales-workflow-doc.component').then(m => m.SalesWorkflowDocComponent)
+            },
+            {
                 path: '',
                 redirectTo: 'gettingStarted',
                 pathMatch: 'full'

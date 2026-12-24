@@ -11,10 +11,11 @@ import { DataLayerService } from '../../../services/data-layer.service';
 import { PakistanProvince, SalesWorkflowDto } from '../../../Models/ClientSetting.model';
 import { FieldErrorSComponent } from '../../../shared/field-error-s/field-error-s.component';
 import { enumToOptions } from '../../../shared/Utility';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-sales-workflow',
-  imports: [CommonModule, FormField, InputTextModule, FormsModule, FloatLabel, SelectModule, FieldErrorSComponent],
+  imports: [CommonModule, FormField, InputTextModule, FormsModule, FloatLabel, SelectModule, FieldErrorSComponent, RouterLink],
   templateUrl: './sales-workflow.component.html',
   styleUrl: './sales-workflow.component.css',
 })

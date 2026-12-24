@@ -54,6 +54,15 @@ export const BLOGS_LAYOUT_CONFIG: ModuleLayoutConfig = {
             icon: 'date_range',
             label: 'Fiscal Year Guide',
             directRoute: '/Docs/fiscalyearGuide'
+        },
+        {
+            key: 'workflowGuides',
+            icon: 'account_tree',
+            label: 'Workflow Guides',
+            children: [
+                { label: 'Inventory Workflow', route: '/Docs/InventoryWorkFlowDocs' },
+                { label: 'Sales Workflow', route: '/Docs/SalesWorkFlowDocs' }
+            ]
         }
     ]
 };

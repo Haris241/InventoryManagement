@@ -411,3 +411,12 @@
 @media (min-width: 1024px) {
   .chart-container { height: 320px; }
 }
+/* Dashboard heading and period controls */
+.dashboard-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px;margin-bottom:18px;border-radius:14px}
+.heading-block h3{font-size:1.5rem;font-weight:650;margin:0 0 5px;text-align:left}
+.heading-block p{margin:0;color:#a1a1aa;font-size:.82rem}
+.toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.filter-select{width:210px}
+.refresh-button{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:640px){.dashboard-toolbar{align-items:stretch}.toolbar-actions{justify-content:stretch}.filter-select{width:100%}.toolbar-actions p-floatLabel{flex:1 1 100%}}
+

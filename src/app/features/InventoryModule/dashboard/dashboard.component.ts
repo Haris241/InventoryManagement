@@ -39,7 +39,7 @@ export class DashboardComponent implements OnDestroy {
     const data = this.dashboardData();
     if (!data) return [];
     return [
-      { title: 'On-hand quantity · mixed UOM', value: data.onHandQuantity, icon: 'inventory_2', accent: 'accent-blue' },
+      { title: 'On-hand quantity', value: data.onHandQuantity, icon: 'inventory_2', accent: 'accent-blue' },
       { title: 'Stock value', value: data.stockValue, icon: 'payments', accent: 'accent-violet' },
       { title: 'Snapshot-tracked variants', value: data.snapshotTrackedVariants, icon: 'category', accent: 'accent-emerald' },
       { title: 'Zero-stock variants', value: data.zeroStockVariants, icon: 'production_quantity_limits', accent: 'accent-amber' },
