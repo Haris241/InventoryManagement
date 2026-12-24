@@ -1,0 +1,54 @@
+<section class="admin-panel">
+  <div class="admin-panel-header">
+    <div>
+      <h2>Client Accounts</h2>
+      <p>Platform-wide client records and account status.</p>
+    </div>
+    <button type="button" class="blog-button" [disabled]="loading()" (click)="load()">
+      <span class="material-symbols-outlined">refresh</span> Refresh
+    </button>
+  </div>
+  <div class="admin-list-tools">
+    <input
+      pInputText
+      [ngModel]="query()"
+      (ngModelChange)="query.set($event)"
+      placeholder="Search clients by name, email, or phone"
+      aria-label="Search clients"
+    /><span>{{ filtered().length }} clients</span>
+  </div>
+  <p-table [value]="filtered()" [loading]="loading()" [tableStyle]="{ 'min-width': '760px' }"
+    ><ng-template pTemplate="header"
+      ><tr>
+        <th>Client</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Users</th>
+        <th>Created</th>
+        <th>Status</th>
+        <th>Suspension</th>
+      </tr></ng-template
+    ><ng-template pTemplate="body" let-client
+      ><tr>
+        <td class="font-semibold">{{ client.name }}</td>
+        <td>{{ client.email }}</td>
+        <td>{{ client.phoneNo || '—' }}</td>
+        <td>{{ client.userCount }}</td>
+        <td>{{ client.createdAt | date: 'mediumDate' }}</td>
+        <td>
+          <span
+            class="admin-status"
+            [class.is-active]="client.isActive"
+            [class.is-suspended]="!client.isActive"
+            >{{ client.isActive ? 'Active' : 'Suspended' }}</span
+          >
+        </td>
+        <td>{{ client.suspendedReason || '—' }}</td>
+      </tr></ng-template
+    ><ng-template pTemplate="emptymessage"
+      ><tr>
+        <td colspan="7" class="text-center py-8">No client accounts found.</td>
+      </tr></ng-template
+    ></p-table
+  >
+</section>

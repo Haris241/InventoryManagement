@@ -1,24 +1,35 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { BehaviorSubject, catchError, filter, finalize, map, Observable, take, tap, throwError } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  filter,
+  finalize,
+  map,
+  Observable,
+  take,
+  tap,
+  throwError,
+} from 'rxjs';
 import { LoginResponse } from '../Models/Auth.model';
 import { MessageService } from 'primeng/api';
 import { DataLayerService } from './data-layer.service';
 import { SignalIrService } from './signal-ir.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BaseApiService {
   msg = inject(MessageService);
   dataservice = inject(DataLayerService);
 
   isLoggedIn = signal<boolean>(this.hasToken());
+  roles = signal<string[]>(this.readRolesFromToken());
   private isrefeshing = false;
   private refreshTokenSubject = new BehaviorSubject<string | null>(null);
   private sinalIr = inject(SignalIrService);
-  constructor(private routee: Router) { }
+  constructor(private routee: Router) {}
 
   private hasToken(): boolean {
     return !!localStorage.getItem('access_token');
@@ -26,17 +37,18 @@ export class BaseApiService {
   refreshtoken(): Observable<string> {
     if (this.isrefeshing) {
       return this.refreshTokenSubject.pipe(
-        filter(token => token !== null),
-        take(1)
+        filter((token) => token !== null),
+        take(1),
       );
     } else {
       this.isrefeshing = true;
       this.refreshTokenSubject.next(null);
       return this.dataservice.createResponse<void, LoginResponse>('Auth/refresh-token').pipe(
-        tap(response => {
+        tap((response) => {
           this.setToken(response.accessToken);
           this.refreshTokenSubject.next(response.accessToken);
-        }), catchError(err => {
+        }),
+        catchError((err) => {
           this.refreshTokenSubject.error(err);
           this.refreshTokenSubject = new BehaviorSubject<string | null>(null);
           return throwError(() => err);
@@ -44,25 +56,57 @@ export class BaseApiService {
         finalize(() => {
           this.isrefeshing = false;
         }),
-        map(response => response.accessToken)
+        map((response) => response.accessToken),
       );
     }
   }
-  setToken(accessToken: string) {
-    localStorage.setItem('access_token', accessToken)
+  setToken(accessToken: string, roles?: string[]) {
+    localStorage.setItem('access_token', accessToken);
+    this.roles.set(roles?.length ? roles : this.extractRoles(accessToken));
     this.isLoggedIn.set(true);
   }
   logout() {
     localStorage.removeItem('access_token');
+    this.roles.set([]);
     this.sinalIr.stopConnection();
     this.isLoggedIn.set(false);
     this.routee.navigate(['/login']);
   }
   getAccessToken(): string | null {
-    return localStorage.getItem('access_token')
+    return localStorage.getItem('access_token');
   }
 
-  handleError(error: unknown, fallbackMessage = 'An unexpected error occurred', sticky: boolean = true) {
+  hasRole(role: string): boolean {
+    return this.roles().includes(role);
+  }
+
+  private readRolesFromToken(): string[] {
+    const token = this.hasToken() ? localStorage.getItem('access_token') : null;
+    return token ? this.extractRoles(token) : [];
+  }
+
+  private extractRoles(token: string): string[] {
+    try {
+      const payload = token.split('.')[1];
+      if (!payload) return [];
+      const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const decoded = JSON.parse(
+        atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')),
+      );
+      const values = Object.entries(decoded)
+        .filter(([key]) => key === 'role' || key === 'roles' || key.toLowerCase().endsWith('/role'))
+        .flatMap(([, value]) => (Array.isArray(value) ? value : [value]));
+      return values.filter((value): value is string => typeof value === 'string');
+    } catch {
+      return [];
+    }
+  }
+
+  handleError(
+    error: unknown,
+    fallbackMessage = 'An unexpected error occurred',
+    sticky: boolean = true,
+  ) {
     const err = error as HttpErrorResponse;
     if ((err as any).handled) return;
 
@@ -71,18 +115,20 @@ export class BaseApiService {
         severity: 'error',
         summary: 'Error',
         detail: fallbackMessage,
-        sticky: sticky
+        sticky: sticky,
       });
     }
   }
-  globalMessage(type: 'success' | 'error', message = 'An unexpected error occurred', sticky: boolean = true) {
+  globalMessage(
+    type: 'success' | 'error',
+    message = 'An unexpected error occurred',
+    sticky: boolean = true,
+  ) {
     this.msg.add({
       severity: type,
       summary: type === 'success' ? 'Success' : 'Error',
       detail: message,
-      sticky: sticky
+      sticky: sticky,
     });
   }
-
-
 }

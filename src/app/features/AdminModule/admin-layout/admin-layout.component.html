@@ -1,0 +1,30 @@
+<div class="admin-shell min-h-screen">
+  <aside class="admin-sidebar">
+    <a routerLink="/Admin/clients" class="admin-brand"
+      ><span class="material-symbols-outlined">admin_panel_settings</span
+      ><span>Harvora Platform</span></a
+    >
+    <div class="admin-nav-label">Platform</div>
+    <a routerLink="/Admin/clients" routerLinkActive="active" class="admin-nav-link"
+      ><span class="material-symbols-outlined">business</span>Clients</a
+    >
+    <div class="admin-sidebar-bottom">
+      <a routerLink="/change-password" class="admin-nav-link"
+        ><span class="material-symbols-outlined">key</span>Change Password</a
+      >
+      <button type="button" class="admin-nav-link" (click)="logout()">
+        <span class="material-symbols-outlined">logout</span>Sign Out
+      </button>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <span class="admin-eyebrow">ERPAdmin</span>
+        <h1>Platform Administration</h1>
+      </div>
+      <span class="material-symbols-outlined">shield_person</span>
+    </header>
+    <router-outlet />
+  </main>
+</div>

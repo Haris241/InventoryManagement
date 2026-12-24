@@ -15,7 +15,16 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-sales-workflow',
-  imports: [CommonModule, FormField, InputTextModule, FormsModule, FloatLabel, SelectModule, FieldErrorSComponent, RouterLink],
+  imports: [
+    CommonModule,
+    FormField,
+    InputTextModule,
+    FormsModule,
+    FloatLabel,
+    SelectModule,
+    FieldErrorSComponent,
+    RouterLink,
+  ],
   templateUrl: './sales-workflow.component.html',
   styleUrl: './sales-workflow.component.css',
 })
@@ -30,31 +39,31 @@ export class SalesWorkflowComponent {
   errors = signal<string[]>([]);
   provinceList = signal(enumToOptions(PakistanProvince, true));
 
-
-
   //Initialize
   ngOnInit() {
     this.loadSalesWorkflow();
-
   }
 
   //Load Sales Workflow Data
   loadSalesWorkflow() {
-    this.dataService.getAll<SalesWorkflowDto>('ClientSetting/sales-workflow').pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (data: SalesWorkflowDto) => {
-        this.salesWorkflowModel.set({
-          ...this.initialModel,
-          ...data,
-          fbrBearerToken: data.fbrBearerToken ?? '',
-          ntnOrCnic: data.ntnOrCnic ?? '',
-          businessName: data.businessName ?? '',
-          address: data.address ?? '',
-        });
-      },
-      error: (err) => {
-        this.base.handleError(err, err.error?.message);
-      }
-    });
+    this.dataService
+      .getAll<SalesWorkflowDto>('ClientSetting/sales-workflow')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data: SalesWorkflowDto) => {
+          this.salesWorkflowModel.set({
+            ...this.initialModel,
+            ...data,
+            fbrBearerToken: data.fbrBearerToken ?? '',
+            ntnOrCnic: data.ntnOrCnic ?? '',
+            businessName: data.businessName ?? '',
+            address: data.address ?? '',
+          });
+        },
+        error: (err) => {
+          this.base.handleError(err, err.error?.message);
+        },
+      });
   }
 
   //Form
@@ -70,7 +79,6 @@ export class SalesWorkflowComponent {
   };
   //Signal Model For FormData
   salesWorkflowModel = signal<SalesWorkflowDto>({ ...this.initialModel });
-
 
   // Signal form with validation schema
   salesWorkflowForm = form(this.salesWorkflowModel, (schemaPath) => {
@@ -110,7 +118,6 @@ export class SalesWorkflowComponent {
     });
   });
 
-
   //Update Sales Workflow
   updateSalesWorkflow(event: Event) {
     if (this.submit()) {
@@ -142,28 +149,30 @@ export class SalesWorkflowComponent {
           address: null,
         };
 
-    this.dataService.edit('ClientSetting/sales-workflow', payload.id, payload as SalesWorkflowDto).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        this.base.globalMessage('success', 'Sales Workflow Updated Successfully', false);
-        this.submit.set(false);
-        this.formSubmitted.set(false);
-      },
-      error: (err) => {
-        if (err.error?.errors) {
-          this.backendErrors.set(err.error.errors);
-        } else {
-          this.base.handleError(err, err.error?.message);
-        }
-        this.submit.set(false);
-      }
-    });
+    this.dataService
+      .edit('ClientSetting/sales-workflow', payload.id, payload as SalesWorkflowDto)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          this.base.globalMessage('success', 'Sales Workflow Updated Successfully', false);
+          this.submit.set(false);
+          this.formSubmitted.set(false);
+        },
+        error: (err) => {
+          if (err.error?.errors) {
+            this.backendErrors.set(err.error.errors);
+          } else {
+            this.base.handleError(err, err.error?.message);
+          }
+          this.submit.set(false);
+        },
+      });
   }
   //Method to Update Fields For Non supporting Primeng Fields
   updateField<K extends keyof SalesWorkflowDto>(field: K, value: SalesWorkflowDto[K]) {
-    this.salesWorkflowModel.update(prev => ({
+    this.salesWorkflowModel.update((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   }
-
 }

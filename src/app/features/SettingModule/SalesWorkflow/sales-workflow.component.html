@@ -1,146 +1,202 @@
 <div class="w-full flex justify-end mb-4">
-    <button type="button" class="blog-button flex items-center justify-center whitespace-nowrap"
-        routerLink="/Docs/SalesWorkFlowDocs">
-        <span class="material-symbols-outlined mr-1">article</span>
-        Read Instructions
-    </button>
+  <button
+    type="button"
+    class="blog-button flex items-center justify-center whitespace-nowrap"
+    routerLink="/Docs/SalesWorkFlowDocs"
+  >
+    <span class="material-symbols-outlined mr-1">article</span>
+    Read Instructions
+  </button>
 </div>
 <!-- Sales Workflow Edit Form -->
 <form (ngSubmit)="updateSalesWorkflow($event)">
-    <div class="flex flex-wrap global-div p-5 gap-2 lg:gap-0">
-        <div class="w-full mb-4">
-            <h3 class="text-2xl font-semibold text-center mb-3">
-                <span class="gradient-heading">Manage Sales Workflow</span>
-            </h3>
-            <hr class="second-color">
-        </div>
-
-
-        <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-            <label for="enableNegativeStock" class="toggle-card">
-                <div class="min-w-0">
-                    <div class="text-sm font-semibold gradient-heading">Enable Negative Stock</div>
-                    <div class="text-xs text-zinc-400 truncate">Allow sales even when stock is zero</div>
-                </div>
-                <input id="enableNegativeStock" type="checkbox" [formField]="salesWorkflowForm.enableNegativeStock"
-                    class="toggle-input" />
-                <span class="toggle-slider"></span>
-            </label>
-
-            <label for="enableEInvoice" class="toggle-card">
-                <div class="min-w-0">
-                    <div class="text-sm font-semibold gradient-heading">Enable E-Invoice</div>
-                    <div class="text-xs text-zinc-400 truncate">Integrate FBR digital invoicing on sales</div>
-                </div>
-                <input id="enableEInvoice" type="checkbox" [formField]="salesWorkflowForm.enableEInvoice"
-                    class="toggle-input" />
-                <span class="toggle-slider"></span>
-            </label>
-        </div>
-
-        @if (salesWorkflowModel().enableEInvoice) {
-        <div class="w-full mt-4 mb-2">
-            <h4 class="text-lg font-semibold mb-2">
-                <span class="gradient-heading">FBR E-Invoice Seller Details</span>
-            </h4>
-            <hr class="second-color mb-4">
-        </div>
-        <!-- Business Name -->
-        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
-            <p-floatLabel variant="on">
-                <p-floatLabel variant="on">
-                    <div class="lg:w-8/12 w-full">
-                        <input pInputText pSize="small" id="businessName" autocomplete="off" type="text" class="w-full"
-                            [formField]="salesWorkflowForm.businessName">
-                        <label for="businessName" class="required">Business Name</label>
-                    </div>
-                </p-floatLabel>
-            </p-floatLabel>
-            <app-field-errorS [field]="salesWorkflowForm.businessName" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
-        </div>
-        <!-- NTN or CNIC -->
-        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
-            <p-floatLabel variant="on">
-                <p-floatLabel variant="on">
-                    <div class="lg:w-8/12 w-full">
-                        <input pInputText pSize="small" id="ntnOrCnic" autocomplete="off" type="text" class="w-full"
-                            [formField]="salesWorkflowForm.ntnOrCnic">
-                        <label for="ntnOrCnic" class="required">NTN/CNIC (7 or 13 digits)</label>
-                    </div>
-                </p-floatLabel>
-            </p-floatLabel>
-            <app-field-errorS [field]="salesWorkflowForm.ntnOrCnic" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
-        </div>
-        <!-- Province -->
-        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
-            <p-floatLabel variant="on">
-                <div class="lg:w-8/12 w-full">
-                    <p-select [(ngModel)]="salesWorkflowModel().province" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="updateField('province',$event)" [options]="provinceList()" optionLabel="name"
-                        optionValue="value" class="w-full" />
-                    <label for="province" class="required">Province</label>
-                </div>
-            </p-floatLabel>
-            <app-field-errorS [field]="salesWorkflowForm.province" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
-        </div>
-
-        <!-- FBR Bearer Token -->
-        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
-            <p-floatLabel variant="on">
-                <p-floatLabel variant="on">
-                    <div class="lg:w-8/12 w-full">
-                        <input pInputText pSize="small" id="fbrBearerToken" autocomplete="off" type="text"
-                            class="w-full" [formField]="salesWorkflowForm.fbrBearerToken">
-                        <label for="fbrBearerToken" class="required">FBR Bearer Token</label>
-                    </div>
-                </p-floatLabel>
-            </p-floatLabel>
-            <app-field-errorS [field]="salesWorkflowForm.fbrBearerToken" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
-        </div>
-
-        <!-- Address -->
-        <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
-            <p-floatLabel variant="on">
-                <p-floatLabel variant="on">
-                    <div class="lg:w-8/12 w-full">
-                        <input pInputText pSize="small" id="address" autocomplete="off" type="text" class="w-full"
-                            [formField]="salesWorkflowForm.address">
-                        <label for="address" class="required">Address</label>
-                    </div>
-                </p-floatLabel>
-            </p-floatLabel>
-            <app-field-errorS [field]="salesWorkflowForm.address" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
-        </div>
-
-        }
-
-
-        <!-- Errors -->
-        <div class="w-full mt-3">
-            <ul class="text-red-500 text-sm font-medium pl-4">
-                @if (errors()) {
-                @for (e of errors(); track e) {
-                <li>{{ e }}</li>
-                }
-                }
-            </ul>
-        </div>
-
-
-        <div class="w-full flex justify-center m-3">
-            <button class="global-button" type="submit" [disabled]="submit()">
-                {{ submit() ? 'Processing...' : 'Update' }}
-            </button>
-        </div>
+  <div class="flex flex-wrap global-div p-5 gap-2 lg:gap-0">
+    <div class="w-full mb-4">
+      <h3 class="text-2xl font-semibold text-center mb-3">
+        <span class="gradient-heading">Manage Sales Workflow</span>
+      </h3>
+      <hr class="second-color" />
     </div>
+
+    <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+      <label for="enableNegativeStock" class="toggle-card">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold gradient-heading">Enable Negative Stock</div>
+          <div class="text-xs text-zinc-400 truncate">Allow sales even when stock is zero</div>
+        </div>
+        <input
+          id="enableNegativeStock"
+          type="checkbox"
+          [formField]="salesWorkflowForm.enableNegativeStock"
+          class="toggle-input"
+        />
+        <span class="toggle-slider"></span>
+      </label>
+
+      <label for="enableEInvoice" class="toggle-card">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold gradient-heading">Enable E-Invoice</div>
+          <div class="text-xs text-zinc-400 truncate">Integrate FBR digital invoicing on sales</div>
+        </div>
+        <input
+          id="enableEInvoice"
+          type="checkbox"
+          [formField]="salesWorkflowForm.enableEInvoice"
+          class="toggle-input"
+        />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    @if (salesWorkflowModel().enableEInvoice) {
+      <div class="w-full mt-4 mb-2">
+        <h4 class="text-lg font-semibold mb-2">
+          <span class="gradient-heading">FBR E-Invoice Seller Details</span>
+        </h4>
+        <hr class="second-color mb-4" />
+      </div>
+      <!-- Business Name -->
+      <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+        <p-floatLabel variant="on">
+          <p-floatLabel variant="on">
+            <div class="lg:w-8/12 w-full">
+              <input
+                pInputText
+                pSize="small"
+                id="businessName"
+                autocomplete="off"
+                type="text"
+                class="w-full"
+                [formField]="salesWorkflowForm.businessName"
+              />
+              <label for="businessName" class="required">Business Name</label>
+            </div>
+          </p-floatLabel>
+        </p-floatLabel>
+        <app-field-errorS
+          [field]="salesWorkflowForm.businessName"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        >
+        </app-field-errorS>
+      </div>
+      <!-- NTN or CNIC -->
+      <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+        <p-floatLabel variant="on">
+          <p-floatLabel variant="on">
+            <div class="lg:w-8/12 w-full">
+              <input
+                pInputText
+                pSize="small"
+                id="ntnOrCnic"
+                autocomplete="off"
+                type="text"
+                class="w-full"
+                [formField]="salesWorkflowForm.ntnOrCnic"
+              />
+              <label for="ntnOrCnic" class="required">NTN/CNIC (7 or 13 digits)</label>
+            </div>
+          </p-floatLabel>
+        </p-floatLabel>
+        <app-field-errorS
+          [field]="salesWorkflowForm.ntnOrCnic"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        >
+        </app-field-errorS>
+      </div>
+      <!-- Province -->
+      <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+        <p-floatLabel variant="on">
+          <div class="lg:w-8/12 w-full">
+            <p-select
+              [(ngModel)]="salesWorkflowModel().province"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="updateField('province', $event)"
+              [options]="provinceList()"
+              optionLabel="name"
+              optionValue="value"
+              class="w-full"
+            />
+            <label for="province" class="required">Province</label>
+          </div>
+        </p-floatLabel>
+        <app-field-errorS
+          [field]="salesWorkflowForm.province"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        >
+        </app-field-errorS>
+      </div>
+
+      <!-- FBR Bearer Token -->
+      <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+        <p-floatLabel variant="on">
+          <p-floatLabel variant="on">
+            <div class="lg:w-8/12 w-full">
+              <input
+                pInputText
+                pSize="small"
+                id="fbrBearerToken"
+                autocomplete="off"
+                type="text"
+                class="w-full"
+                [formField]="salesWorkflowForm.fbrBearerToken"
+              />
+              <label for="fbrBearerToken" class="required">FBR Bearer Token</label>
+            </div>
+          </p-floatLabel>
+        </p-floatLabel>
+        <app-field-errorS
+          [field]="salesWorkflowForm.fbrBearerToken"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        >
+        </app-field-errorS>
+      </div>
+
+      <!-- Address -->
+      <div class="lg:w-1/4 w-[calc(50%-0.25rem)] mb-3">
+        <p-floatLabel variant="on">
+          <p-floatLabel variant="on">
+            <div class="lg:w-8/12 w-full">
+              <input
+                pInputText
+                pSize="small"
+                id="address"
+                autocomplete="off"
+                type="text"
+                class="w-full"
+                [formField]="salesWorkflowForm.address"
+              />
+              <label for="address" class="required">Address</label>
+            </div>
+          </p-floatLabel>
+        </p-floatLabel>
+        <app-field-errorS
+          [field]="salesWorkflowForm.address"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        >
+        </app-field-errorS>
+      </div>
+    }
+
+    <!-- Errors -->
+    <div class="w-full mt-3">
+      <ul class="text-red-500 text-sm font-medium pl-4">
+        @if (errors()) {
+          @for (e of errors(); track e) {
+            <li>{{ e }}</li>
+          }
+        }
+      </ul>
+    </div>
+
+    <div class="w-full flex justify-center m-3">
+      <button class="global-button" type="submit" [disabled]="submit()">
+        {{ submit() ? 'Processing...' : 'Update' }}
+      </button>
+    </div>
+  </div>
 </form>

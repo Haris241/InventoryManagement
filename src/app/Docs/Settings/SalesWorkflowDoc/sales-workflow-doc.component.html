@@ -1,19 +1,120 @@
 <article class="workflow-guide global-div" aria-label="Sales workflow and FBR e-invoice guide">
   <header class="workflow-hero">
-    <div class="workflow-kicker"><span class="material-symbols-outlined" aria-hidden="true">point_of_sale</span>Sales setup</div>
+    <div class="workflow-kicker">
+      <span class="material-symbols-outlined" aria-hidden="true">point_of_sale</span>Sales setup
+    </div>
     <h1><span class="gradient-heading">Sales Workflow and E-Invoice Setup</span></h1>
-    <p>Configure stock validation for sales and, for businesses in Pakistan, connect supported POS invoices to FBR e-invoicing. Find these options under <strong>Settings → Sales Workflow</strong>.</p>
-    <a routerLink="/Setting/salesWorkflow" class="workflow-link">Open Sales Workflow Settings <span class="material-symbols-outlined">arrow_forward</span></a>
+    <p>
+      Configure stock validation for sales and, for businesses in Pakistan, connect supported POS
+      invoices to FBR e-invoicing. Find these options under
+      <strong>Settings → Sales Workflow</strong>.
+    </p>
+    <a routerLink="/Setting/salesWorkflow" class="workflow-link"
+      >Open Sales Workflow Settings <span class="material-symbols-outlined">arrow_forward</span></a
+    >
   </header>
 
-  <section aria-labelledby="sales-stock"><h2 id="sales-stock">Negative stock setting</h2><p class="workflow-copy">When <strong>Enable Negative Stock</strong> is off, standalone sales invoices check available stock for each product variant, warehouse, and location. The requested quantity cannot exceed available stock. When the setting is on, the invoice can proceed when stock is insufficient. Source linked invoices still follow the quantities available on their Sales Order or Outward Gate Pass.</p></section>
+  <section aria-labelledby="sales-stock">
+    <h2 id="sales-stock">Negative stock setting</h2>
+    <p class="workflow-copy">
+      When <strong>Enable Negative Stock</strong> is off, standalone sales invoices check available
+      stock for each product variant, warehouse, and location. The requested quantity cannot exceed
+      available stock. When the setting is on, the invoice can proceed when stock is insufficient.
+      Source linked invoices still follow the quantities available on their Sales Order or Outward
+      Gate Pass.
+    </p>
+  </section>
 
-  <section aria-labelledby="fbr-availability"><h2 id="fbr-availability">FBR e-invoice availability</h2><p class="workflow-copy">Harvora’s current e-invoice integration is for Pakistan’s FBR system. It is controlled by the <strong>Enable E-Invoice</strong> setting. The FBR connection and seller details are configured in Sales Workflow Settings. POS invoices are submitted through the configured integration when e-invoicing is enabled. Review the returned status on the invoice after submission.</p></section>
+  <section aria-labelledby="fbr-availability">
+    <h2 id="fbr-availability">FBR e-invoice availability</h2>
+    <p class="workflow-copy">
+      Harvora’s current e-invoice integration is for Pakistan’s FBR system. It is controlled by the
+      <strong>Enable E-Invoice</strong> setting. The FBR connection and seller details are
+      configured in Sales Workflow Settings. POS invoices are submitted through the configured
+      integration when e-invoicing is enabled. Review the returned status on the invoice after
+      submission.
+    </p>
+  </section>
 
-  <section aria-labelledby="fbr-setup"><h2 id="fbr-setup">Set up the FBR connection</h2><div class="workflow-steps"><div><b>1</b><strong>Enable e-invoicing</strong><span>Turn on Enable E-Invoice to show the FBR seller setup fields.</span></div><div><b>2</b><strong>Add the bearer token</strong><span>Paste the FBR bearer token issued for your integration. Keep it current and enter it carefully.</span></div><div><b>3</b><strong>Enter seller details</strong><span>Provide your business name, NTN or CNIC, province, and business address.</span></div><div><b>4</b><strong>Save and submit</strong><span>Save the workflow settings, then create a POS invoice. Check its e-invoice status and FBR reference after processing.</span></div></div></section>
+  <section aria-labelledby="fbr-setup">
+    <h2 id="fbr-setup">Set up the FBR connection</h2>
+    <div class="workflow-steps">
+      <div>
+        <b>1</b><strong>Enable e-invoicing</strong
+        ><span>Turn on Enable E-Invoice to show the FBR seller setup fields.</span>
+      </div>
+      <div>
+        <b>2</b><strong>Add the bearer token</strong
+        ><span
+          >Paste the FBR bearer token issued for your integration. Keep it current and enter it
+          carefully.</span
+        >
+      </div>
+      <div>
+        <b>3</b><strong>Enter seller details</strong
+        ><span>Provide your business name, NTN or CNIC, province, and business address.</span>
+      </div>
+      <div>
+        <b>4</b><strong>Save and submit</strong
+        ><span
+          >Save the workflow settings, then create a POS invoice. Check its e-invoice status and FBR
+          reference after processing.</span
+        >
+      </div>
+    </div>
+  </section>
 
-  <section aria-labelledby="fbr-fields"><h2 id="fbr-fields">Seller information required by the form</h2><div class="workflow-table-wrap"><table class="workflow-table"><thead><tr><th>Field</th><th>What to enter</th></tr></thead><tbody><tr><td>Business Name</td><td>The registered seller or business name used for FBR reporting.</td></tr><tr><td>NTN/CNIC</td><td>Your business NTN or the applicable CNIC. Follow the format shown by the form.</td></tr><tr><td>Province</td><td>Select the province associated with the seller registration.</td></tr><tr><td>Address</td><td>The business address submitted with the seller information.</td></tr><tr><td>FBR Bearer Token</td><td>The active token supplied for your FBR integration. Replace it when it expires or is rotated.</td></tr></tbody></table></div></section>
+  <section aria-labelledby="fbr-fields">
+    <h2 id="fbr-fields">Seller information required by the form</h2>
+    <div class="workflow-table-wrap">
+      <table class="workflow-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>What to enter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Business Name</td>
+            <td>The registered seller or business name used for FBR reporting.</td>
+          </tr>
+          <tr>
+            <td>NTN/CNIC</td>
+            <td>Your business NTN or the applicable CNIC. Follow the format shown by the form.</td>
+          </tr>
+          <tr>
+            <td>Province</td>
+            <td>Select the province associated with the seller registration.</td>
+          </tr>
+          <tr>
+            <td>Address</td>
+            <td>The business address submitted with the seller information.</td>
+          </tr>
+          <tr>
+            <td>FBR Bearer Token</td>
+            <td>
+              The active token supplied for your FBR integration. Replace it when it expires or is
+              rotated.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  <aside class="workflow-callout"><span class="material-symbols-outlined" aria-hidden="true">info</span><p>Enable E-Invoice only after entering valid FBR credentials and seller information. The e-invoice configuration does not replace your normal customer, product, tax, or warehouse setup.</p></aside>
-  <footer class="workflow-footer"><a routerLink="/Docs/InventoryWorkFlowDocs">Continue to the Inventory Workflow Guide <span class="material-symbols-outlined">arrow_forward</span></a></footer>
+  <aside class="workflow-callout">
+    <span class="material-symbols-outlined" aria-hidden="true">info</span>
+    <p>
+      Enable E-Invoice only after entering valid FBR credentials and seller information. The
+      e-invoice configuration does not replace your normal customer, product, tax, or warehouse
+      setup.
+    </p>
+  </aside>
+  <footer class="workflow-footer">
+    <a routerLink="/Docs/InventoryWorkFlowDocs"
+      >Continue to the Inventory Workflow Guide
+      <span class="material-symbols-outlined">arrow_forward</span></a
+    >
+  </footer>
 </article>

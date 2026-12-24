@@ -6,13 +6,26 @@
     </div>
     <div class="toolbar-actions">
       <p-floatLabel variant="on">
-        <p-select [(ngModel)]="dashboardModel().filterType" [ngModelOptions]="{standalone: true}"
-          (ngModelChange)="updateField('filterType', $event)" [options]="dashboardFilter()"
-          optionLabel="name" optionValue="value" class="filter-select" />
+        <p-select
+          [(ngModel)]="dashboardModel().filterType"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="updateField('filterType', $event)"
+          [options]="dashboardFilter()"
+          optionLabel="name"
+          optionValue="value"
+          class="filter-select"
+        />
         <label for="filterType">Period</label>
       </p-floatLabel>
-      <button type="submit" class="global-button" [disabled]="submit()">{{ submit() ? 'Processing...' : 'Apply' }}</button>
-      <button type="button" class="blog-button refresh-button" (click)="refreshData()" [disabled]="submit()">
+      <button type="submit" class="global-button" [disabled]="submit()">
+        {{ submit() ? 'Processing...' : 'Apply' }}
+      </button>
+      <button
+        type="button"
+        class="blog-button refresh-button"
+        (click)="refreshData()"
+        [disabled]="submit()"
+      >
         <span class="material-symbols-outlined">refresh</span>Refresh
       </button>
     </div>
@@ -24,33 +37,50 @@
     @for (card of summaryCards(); track card.title) {
       <article class="summary-card" [class]="card.accent">
         <div class="card-header">
-          <div class="card-icon"><span class="material-symbols-outlined">{{ card.icon }}</span></div>
+          <div class="card-icon">
+            <span class="material-symbols-outlined">{{ card.icon }}</span>
+          </div>
           <span class="card-title">{{ card.title }}</span>
         </div>
-        <div class="card-amount">{{ card.value | number:'1.0-2' }}</div>
+        <div class="card-amount">{{ card.value | number: '1.0-2' }}</div>
       </article>
     }
   </section>
 
   <div class="dashboard-grid">
     <section class="panel chart-panel">
-      <div class="panel-title"><span class="material-symbols-outlined">show_chart</span>Stock movement trend</div>
-      <p class="panel-note">Opening stock and adjustments are included; transfers between your own warehouses are excluded.</p>
+      <div class="panel-title">
+        <span class="material-symbols-outlined">show_chart</span>Stock movement trend
+      </div>
+      <p class="panel-note">
+        Opening stock and adjustments are included; transfers between your own warehouses are
+        excluded.
+      </p>
       <div class="chart-container"><canvas #trendChart></canvas></div>
     </section>
 
     <section class="panel list-panel">
-      <div class="panel-title"><span class="material-symbols-outlined">leaderboard</span>Highest-value variants</div>
+      <div class="panel-title">
+        <span class="material-symbols-outlined">leaderboard</span>Highest-value variants
+      </div>
       @if (data.highestValueVariants.length) {
         <div class="variant-list">
-          @for (variant of data.highestValueVariants; track variant.productVariantId; let i = $index) {
+          @for (
+            variant of data.highestValueVariants;
+            track variant.productVariantId;
+            let i = $index
+          ) {
             <div class="variant-row">
               <span class="rank">{{ i + 1 }}</span>
               <div class="variant-main">
-                <span class="variant-name">{{ variant.productName }} · {{ variant.variantName }}</span>
-                <span class="variant-sku">{{ variant.sku }} · Qty {{ variant.quantity | number:'1.0-2' }}</span>
+                <span class="variant-name"
+                  >{{ variant.productName }} · {{ variant.variantName }}</span
+                >
+                <span class="variant-sku"
+                  >{{ variant.sku }} · Qty {{ variant.quantity | number: '1.0-2' }}</span
+                >
               </div>
-              <span class="variant-value">{{ variant.stockValue | number:'1.2-2' }}</span>
+              <span class="variant-value">{{ variant.stockValue | number: '1.2-2' }}</span>
             </div>
           }
         </div>

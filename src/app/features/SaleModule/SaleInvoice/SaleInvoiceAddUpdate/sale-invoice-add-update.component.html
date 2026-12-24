@@ -1,33 +1,350 @@
 <form (ngSubmit)="save($event)">
   <section class="global-div p-5 flex flex-wrap gap-3">
-    <header class="w-full text-center"><h2 class="text-2xl font-semibold"><span class="gradient-heading">{{ editing() ? 'Edit' : 'Add' }} {{getInvoiceType()===1?'POS Invoice':'Sales Invoice'}}</span></h2><hr class="second-color mt-3"></header>
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-autoComplete inputId="customer" [(ngModel)]="customer" [ngModelOptions]="{standalone:true}" [suggestions]="customers.result()" optionLabel="name" [dropdown]="true" [showClear]="!sourceCustomerLocked()" [readonly]="sourceCustomerLocked()" (completeMethod)="search($event,customers.searchterm)" (ngModelChange)="customerChange($event)" (onSelect)="onCustomerSelect($event.value)" class="w-full"/><label for="customer" class="required">Customer</label></p-floatLabel></div>
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-datepicker [(ngModel)]="model().invoiceDateUI" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('invoiceDateUI',$event)" inputId="invoiceDate" dateFormat="dd/mm/yy" class="w-full"/><label for="invoiceDate" class="required">Invoice Date</label></p-floatLabel></div>
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-datepicker [(ngModel)]="model().dueDateUI" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('dueDateUI',$event)" inputId="dueDate" dateFormat="dd/mm/yy" class="w-full"/><label for="dueDate">Due Date</label></p-floatLabel></div>
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-select inputId="salesman" [ngModel]="model().salesManId" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('salesManId',$event)" [options]="salesmen()" optionLabel="name" optionValue="id" class="w-full"/><label for="salesman">Salesman</label></p-floatLabel></div>
-    @if(getInvoiceType()===0){<div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-select inputId="source" [ngModel]="model().sourceModule" [ngModelOptions]="{standalone:true}" (ngModelChange)="sourceChanged($event)" [options]="[{label:'Standalone',value:0},{label:'Sales Order',value:1},{label:'Outward Gate Pass',value:2}]" optionLabel="label" optionValue="value" class="w-full"/><label for="source">Source</label></p-floatLabel></div>}
-    @if(getInvoiceType()===0&&model().sourceModule===1){<div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-autoComplete inputId="sourceOrder" [ngModel]="null" [ngModelOptions]="{standalone:true}" [suggestions]="orders.result()" optionLabel="name" [dropdown]="true" (completeMethod)="search($event,orders.searchterm)" (onSelect)="loadSource($event.value.id)" class="w-full"/><label for="sourceOrder">Sales Order</label></p-floatLabel></div>}
-    @if(getInvoiceType()===0&&model().sourceModule===2){<div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-autoComplete inputId="sourceOgp" [ngModel]="null" [ngModelOptions]="{standalone:true}" [suggestions]="ogps.result()" optionLabel="name" [dropdown]="true" (completeMethod)="search($event,ogps.searchterm)" (onSelect)="loadSource($event.value.id)" class="w-full"/><label for="sourceOgp">Outward Gate Pass</label></p-floatLabel></div>}
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><input pInputText inputId="reference" class="w-full" [ngModel]="model().customerReference" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('customerReference',$event)"><label for="reference">Customer Reference</label></p-floatLabel></div>
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><input pInputText inputId="buyer" class="w-full" [ngModel]="model().buyerName" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('buyerName',$event)"><label for="buyer">Buyer Name</label></p-floatLabel></div>
-    <div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><input pInputText inputId="description" class="w-full" [ngModel]="model().description" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('description',$event)"><label for="description">Description</label></p-floatLabel></div>
-    @if(getInvoiceType()===1){<div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><p-select inputId="paymode" [ngModel]="model().paymentMode" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('paymentMode',$event)" [options]="[{label:'Cash',value:1},{label:'Card',value:2},{label:'Bank Transfer',value:3},{label:'Digital Wallet',value:4},{label:'Cheque',value:5},{label:'Credit',value:6},{label:'Other',value:7}]" optionLabel="label" optionValue="value" class="w-full"/><label for="paymode">Payment Mode *</label></p-floatLabel></div><div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><input pInputText type="number" inputId="cashReceived" class="w-full" [ngModel]="model().cashReceived" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('cashReceived',$event)"><label for="cashReceived">Cash Received</label></p-floatLabel></div><div class="w-full lg:w-[24%]"><p-floatLabel variant="on"><input pInputText inputId="transactionRef" class="w-full" [ngModel]="model().transactionReference" [ngModelOptions]="{standalone:true}" (ngModelChange)="update('transactionReference',$event)"><label for="transactionRef">Transaction Reference</label></p-floatLabel></div>}
-    <div class="w-full mt-4"><h3 class="text-lg font-semibold">Invoice Lines</h3><hr class="second-color my-3"></div>
-    @for(line of model().lines; track $index){<div class="w-full flex flex-wrap items-start gap-2 border-b second-color pb-4 mb-2">
-      <div class="w-[calc(50%-0.25rem)] lg:flex-1"><p-floatLabel variant="on"><p-select [ngModel]="line.wareHouseId" [ngModelOptions]="{standalone:true}" (ngModelChange)="warehouseChanged($index,$event)" [options]="warehouses()" optionLabel="name" optionValue="id" class="w-full"/><label>Warehouse *</label></p-floatLabel></div>
-      @if(locationsEnabled()){<div class="w-[calc(50%-0.25rem)] lg:flex-1"><p-floatLabel variant="on"><p-select [ngModel]="line.warehouseLocationId" [ngModelOptions]="{standalone:true}" (ngModelChange)="setLine($index,'warehouseLocationId',$event);loadStock($index)" [options]="line.wareHouseId?locations()[line.wareHouseId]:[]" optionLabel="name" optionValue="id" class="w-full"/><label>Location</label></p-floatLabel></div>}
-      @if(model().sourceModule===0){<div class="w-full lg:flex-1"><p-floatLabel variant="on"><p-autoComplete [ngModel]="line.selectedProductVariant" [ngModelOptions]="{standalone:true}" [suggestions]="products.result()" optionLabel="displayName" [dropdown]="true" (completeMethod)="search($event,products.searchterm)" (onSelect)="productChanged($index,$event.value)" class="w-full"/><label>Product *</label></p-floatLabel></div>}@else{<div class="w-full lg:flex-1"><p-floatLabel variant="on"><input pInputText class="w-full" [value]="line.productName" readonly><label>Product</label></p-floatLabel></div>}
-      <div class="w-[calc(50%-0.25rem)] lg:w-24"><p-floatLabel variant="on"><input pInputText type="number" class="w-full" [ngModel]="line.quantity" [ngModelOptions]="{standalone:true}" (ngModelChange)="setLine($index,'quantity',$event)"><label>Qty</label></p-floatLabel></div>
-      <app-field-errorS [field]="form.lines[$index].quantity" [submit]="submitted()" [backendErrors]="backendErrors()" [fieldPath]="'lines[' + $index + '].quantity'"></app-field-errorS>
-      @if(model().sourceModule===0){<div class="w-[calc(50%-0.25rem)] lg:w-28"><p-floatLabel variant="on"><input pInputText type="number" class="w-full" [ngModel]="line.rate" [ngModelOptions]="{standalone:true}" (ngModelChange)="setLine($index,'rate',$event)"><label>Rate</label></p-floatLabel></div><div class="w-[calc(50%-0.25rem)] lg:w-24"><p-floatLabel variant="on"><input pInputText type="number" class="w-full" [ngModel]="line.discountPercentage" [ngModelOptions]="{standalone:true}" (ngModelChange)="setLine($index,'discountPercentage',$event)"><label>Disc %</label></p-floatLabel></div><div class="w-[calc(50%-0.25rem)] lg:flex-1"><p-floatLabel variant="on"><p-select [ngModel]="line.taxId" [ngModelOptions]="{standalone:true}" (ngModelChange)="setLine($index,'taxId',$event)" [options]="taxes()" optionLabel="name" optionValue="id" class="w-full"/><label>Tax</label></p-floatLabel></div>}
-      <button type="button" class="mt-2" (click)="removeLine($index)"><span class="material-symbols-outlined icon-color">delete</span></button>
-      @if(!negativeStock()&&line.availableQuantity!=null){<small class="w-full">Available stock: {{line.availableQuantity}}</small>}
-    </div>}
-    @if(model().sourceModule===0){<button type="button" class="blog-button" (click)="addLine()">Add Line</button>}
-    @if(errors().length){<ul class="w-full text-red-500">@for(error of errors();track error){<li>{{error}}</li>}</ul>}
-    <div class="w-full text-center mt-3">Grand Total: <strong>{{total()}}</strong></div>
-    <div class="w-full flex justify-center mt-3"><button class="global-button" type="submit" [disabled]="busy()">{{busy()?'Processing...':(editing()?'Update':'Save')}} {{getInvoiceType()===1?'POS Invoice':'Sales Invoice'}}</button></div>
+    <header class="w-full text-center">
+      <h2 class="text-2xl font-semibold">
+        <span class="gradient-heading"
+          >{{ editing() ? 'Edit' : 'Add' }}
+          {{ getInvoiceType() === 1 ? 'POS Invoice' : 'Sales Invoice' }}</span
+        >
+      </h2>
+      <hr class="second-color mt-3" />
+    </header>
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><p-autoComplete
+          inputId="customer"
+          [(ngModel)]="customer"
+          [ngModelOptions]="{ standalone: true }"
+          [suggestions]="customers.result()"
+          optionLabel="name"
+          [dropdown]="true"
+          [showClear]="!sourceCustomerLocked()"
+          [readonly]="sourceCustomerLocked()"
+          (completeMethod)="search($event, customers.searchterm)"
+          (ngModelChange)="customerChange($event)"
+          (onSelect)="onCustomerSelect($event.value)"
+          class="w-full"
+        /><label for="customer" class="required">Customer</label></p-floatLabel
+      >
+    </div>
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><p-datepicker
+          [(ngModel)]="model().invoiceDateUI"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="update('invoiceDateUI', $event)"
+          inputId="invoiceDate"
+          dateFormat="dd/mm/yy"
+          class="w-full"
+        /><label for="invoiceDate" class="required">Invoice Date</label></p-floatLabel
+      >
+    </div>
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><p-datepicker
+          [(ngModel)]="model().dueDateUI"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="update('dueDateUI', $event)"
+          inputId="dueDate"
+          dateFormat="dd/mm/yy"
+          class="w-full"
+        /><label for="dueDate">Due Date</label></p-floatLabel
+      >
+    </div>
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><p-select
+          inputId="salesman"
+          [ngModel]="model().salesManId"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="update('salesManId', $event)"
+          [options]="salesmen()"
+          optionLabel="name"
+          optionValue="id"
+          class="w-full"
+        /><label for="salesman">Salesman</label></p-floatLabel
+      >
+    </div>
+    @if (getInvoiceType() === 0) {
+      <div class="w-full lg:w-[24%]">
+        <p-floatLabel variant="on"
+          ><p-select
+            inputId="source"
+            [ngModel]="model().sourceModule"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="sourceChanged($event)"
+            [options]="[
+              { label: 'Standalone', value: 0 },
+              { label: 'Sales Order', value: 1 },
+              { label: 'Outward Gate Pass', value: 2 },
+            ]"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full"
+          /><label for="source">Source</label></p-floatLabel
+        >
+      </div>
+    }
+    @if (getInvoiceType() === 0 && model().sourceModule === 1) {
+      <div class="w-full lg:w-[24%]">
+        <p-floatLabel variant="on"
+          ><p-autoComplete
+            inputId="sourceOrder"
+            [ngModel]="null"
+            [ngModelOptions]="{ standalone: true }"
+            [suggestions]="orders.result()"
+            optionLabel="name"
+            [dropdown]="true"
+            (completeMethod)="search($event, orders.searchterm)"
+            (onSelect)="loadSource($event.value.id)"
+            class="w-full"
+          /><label for="sourceOrder">Sales Order</label></p-floatLabel
+        >
+      </div>
+    }
+    @if (getInvoiceType() === 0 && model().sourceModule === 2) {
+      <div class="w-full lg:w-[24%]">
+        <p-floatLabel variant="on"
+          ><p-autoComplete
+            inputId="sourceOgp"
+            [ngModel]="null"
+            [ngModelOptions]="{ standalone: true }"
+            [suggestions]="ogps.result()"
+            optionLabel="name"
+            [dropdown]="true"
+            (completeMethod)="search($event, ogps.searchterm)"
+            (onSelect)="loadSource($event.value.id)"
+            class="w-full"
+          /><label for="sourceOgp">Outward Gate Pass</label></p-floatLabel
+        >
+      </div>
+    }
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><input
+          pInputText
+          inputId="reference"
+          class="w-full"
+          [ngModel]="model().customerReference"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="update('customerReference', $event)"
+        /><label for="reference">Customer Reference</label></p-floatLabel
+      >
+    </div>
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><input
+          pInputText
+          inputId="buyer"
+          class="w-full"
+          [ngModel]="model().buyerName"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="update('buyerName', $event)"
+        /><label for="buyer">Buyer Name</label></p-floatLabel
+      >
+    </div>
+    <div class="w-full lg:w-[24%]">
+      <p-floatLabel variant="on"
+        ><input
+          pInputText
+          inputId="description"
+          class="w-full"
+          [ngModel]="model().description"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="update('description', $event)"
+        /><label for="description">Description</label></p-floatLabel
+      >
+    </div>
+    @if (getInvoiceType() === 1) {
+      <div class="w-full lg:w-[24%]">
+        <p-floatLabel variant="on"
+          ><p-select
+            inputId="paymode"
+            [ngModel]="model().paymentMode"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="update('paymentMode', $event)"
+            [options]="[
+              { label: 'Cash', value: 1 },
+              { label: 'Card', value: 2 },
+              { label: 'Bank Transfer', value: 3 },
+              { label: 'Digital Wallet', value: 4 },
+              { label: 'Cheque', value: 5 },
+              { label: 'Credit', value: 6 },
+              { label: 'Other', value: 7 },
+            ]"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full"
+          /><label for="paymode">Payment Mode *</label></p-floatLabel
+        >
+      </div>
+      <div class="w-full lg:w-[24%]">
+        <p-floatLabel variant="on"
+          ><input
+            pInputText
+            type="number"
+            inputId="cashReceived"
+            class="w-full"
+            [ngModel]="model().cashReceived"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="update('cashReceived', $event)"
+          /><label for="cashReceived">Cash Received</label></p-floatLabel
+        >
+      </div>
+      <div class="w-full lg:w-[24%]">
+        <p-floatLabel variant="on"
+          ><input
+            pInputText
+            inputId="transactionRef"
+            class="w-full"
+            [ngModel]="model().transactionReference"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="update('transactionReference', $event)"
+          /><label for="transactionRef">Transaction Reference</label></p-floatLabel
+        >
+      </div>
+    }
+    <div class="w-full mt-4">
+      <h3 class="text-lg font-semibold">Invoice Lines</h3>
+      <hr class="second-color my-3" />
+    </div>
+    @for (line of model().lines; track $index) {
+      <div class="w-full flex flex-wrap items-start gap-2 border-b second-color pb-4 mb-2">
+        <div class="w-[calc(50%-0.25rem)] lg:flex-1">
+          <p-floatLabel variant="on"
+            ><p-select
+              [ngModel]="line.wareHouseId"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="warehouseChanged($index, $event)"
+              [options]="warehouses()"
+              optionLabel="name"
+              optionValue="id"
+              class="w-full"
+            /><label>Warehouse *</label></p-floatLabel
+          >
+        </div>
+        @if (locationsEnabled()) {
+          <div class="w-[calc(50%-0.25rem)] lg:flex-1">
+            <p-floatLabel variant="on"
+              ><p-select
+                [ngModel]="line.warehouseLocationId"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="setLine($index, 'warehouseLocationId', $event); loadStock($index)"
+                [options]="line.wareHouseId ? locations()[line.wareHouseId] : []"
+                optionLabel="name"
+                optionValue="id"
+                class="w-full"
+              /><label>Location</label></p-floatLabel
+            >
+          </div>
+        }
+        @if (model().sourceModule === 0) {
+          <div class="w-full lg:flex-1">
+            <p-floatLabel variant="on"
+              ><p-autoComplete
+                [ngModel]="line.selectedProductVariant"
+                [ngModelOptions]="{ standalone: true }"
+                [suggestions]="products.result()"
+                optionLabel="displayName"
+                [dropdown]="true"
+                (completeMethod)="search($event, products.searchterm)"
+                (onSelect)="productChanged($index, $event.value)"
+                class="w-full"
+              /><label>Product *</label></p-floatLabel
+            >
+          </div>
+        } @else {
+          <div class="w-full lg:flex-1">
+            <p-floatLabel variant="on"
+              ><input pInputText class="w-full" [value]="line.productName" readonly /><label
+                >Product</label
+              ></p-floatLabel
+            >
+          </div>
+        }
+        <div class="w-[calc(50%-0.25rem)] lg:w-24">
+          <p-floatLabel variant="on"
+            ><input
+              pInputText
+              type="number"
+              class="w-full"
+              [ngModel]="line.quantity"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="setLine($index, 'quantity', $event)"
+            /><label>Qty</label></p-floatLabel
+          >
+        </div>
+        <app-field-errorS
+          [field]="form.lines[$index].quantity"
+          [submit]="submitted()"
+          [backendErrors]="backendErrors()"
+          [fieldPath]="'lines[' + $index + '].quantity'"
+        ></app-field-errorS>
+        @if (model().sourceModule === 0) {
+          <div class="w-[calc(50%-0.25rem)] lg:w-28">
+            <p-floatLabel variant="on"
+              ><input
+                pInputText
+                type="number"
+                class="w-full"
+                [ngModel]="line.rate"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="setLine($index, 'rate', $event)"
+              /><label>Rate</label></p-floatLabel
+            >
+          </div>
+          <div class="w-[calc(50%-0.25rem)] lg:w-24">
+            <p-floatLabel variant="on"
+              ><input
+                pInputText
+                type="number"
+                class="w-full"
+                [ngModel]="line.discountPercentage"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="setLine($index, 'discountPercentage', $event)"
+              /><label>Disc %</label></p-floatLabel
+            >
+          </div>
+          <div class="w-[calc(50%-0.25rem)] lg:flex-1">
+            <p-floatLabel variant="on"
+              ><p-select
+                [ngModel]="line.taxId"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="setLine($index, 'taxId', $event)"
+                [options]="taxes()"
+                optionLabel="name"
+                optionValue="id"
+                class="w-full"
+              /><label>Tax</label></p-floatLabel
+            >
+          </div>
+        }
+        <button type="button" class="mt-2" (click)="removeLine($index)">
+          <span class="material-symbols-outlined icon-color">delete</span>
+        </button>
+        @if (!negativeStock() && line.availableQuantity != null) {
+          <small class="w-full">Available stock: {{ line.availableQuantity }}</small>
+        }
+      </div>
+    }
+    @if (model().sourceModule === 0) {
+      <button type="button" class="blog-button" (click)="addLine()">Add Line</button>
+    }
+    @if (errors().length) {
+      <ul class="w-full text-red-500">
+        @for (error of errors(); track error) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    }
+    <div class="w-full text-center mt-3">
+      Grand Total: <strong>{{ total() }}</strong>
+    </div>
+    <div class="w-full flex justify-center mt-3">
+      <button class="global-button" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Processing...' : editing() ? 'Update' : 'Save' }}
+        {{ getInvoiceType() === 1 ? 'POS Invoice' : 'Sales Invoice' }}
+      </button>
+    </div>
   </section>
 </form>
-
-

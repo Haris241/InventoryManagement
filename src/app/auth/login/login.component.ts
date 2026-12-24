@@ -1,4 +1,3 @@
-
 import { Component, inject, signal, DestroyRef } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { BaseApiService } from '../../services/base-api.service';
@@ -14,12 +13,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   selector: 'app-login',
   imports: [InputTextModule, FormsModule, FormField, RouterLink, FloatLabel, FieldErrorSComponent],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+  styleUrl: './login.component.css',
 })
 export class LoginComponent {
-  private api = inject(BaseApiService)
-  private dataService = inject(DataLayerService)
-  private router = inject(Router)
+  private api = inject(BaseApiService);
+  private dataService = inject(DataLayerService);
+  private router = inject(Router);
   private destroyRef = inject(DestroyRef);
 
   submit = signal<boolean>(false);
@@ -30,7 +29,7 @@ export class LoginComponent {
 
   loginModel = signal<Login>({
     userName: '',
-    password: ''
+    password: '',
   });
 
   loginForm = form(this.loginModel, (schemaPath) => {
@@ -47,13 +46,16 @@ export class LoginComponent {
     }
 
     const newlogin = this.loginForm().value() as Login;
-    this.dataService.createResponse<Login, LoginResponse>("Auth/login", newlogin)
+    this.dataService
+      .createResponse<Login, LoginResponse>('Auth/login', newlogin)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
           this.submit.set(false);
-          this.api.setToken(response.accessToken);
-          this.router.navigate(['/modules']);
+          this.api.setToken(response.accessToken, response.roles);
+          this.router.navigate([
+            response.roles?.includes('ERPAdmin') ? '/Admin/clients' : '/modules',
+          ]);
         },
         error: (err) => {
           if (err.error.errors) {
@@ -64,10 +66,10 @@ export class LoginComponent {
             this.submit.set(false);
           }
           if (err.status !== 0 && err.status < 500) {
-            this.err = "Login Failed! Invalid Credentials";
+            this.err = 'Login Failed! Invalid Credentials';
             this.submit.set(false);
           }
-        }
+        },
       });
   }
 
@@ -75,4 +77,3 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 }
-

@@ -1,0 +1,62 @@
+.admin-panel {
+  padding: 20px;
+  border: 1px solid var(--Outline);
+  border-radius: 14px;
+  background: var(--DivColour);
+}
+.admin-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+.admin-panel-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.admin-panel-header p {
+  margin: 4px 0 0;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+.admin-list-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+  color: #a1a1aa;
+  font-size: 0.8rem;
+}
+.admin-list-tools input {
+  width: min(100%, 420px);
+}
+.admin-status {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #3f3f46;
+  color: #d4d4d8;
+}
+.admin-status.is-active {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+.admin-status.is-suspended {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+}
+@media (max-width: 560px) {
+  .admin-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-list-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

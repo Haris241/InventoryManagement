@@ -5,12 +5,14 @@ import { docsRoutes } from './docs.routes';
 import { inventoryRoutes } from './inventory.routes';
 import { salesRoutes } from './sales.routes';
 import { settingRoutes } from './setting.routes';
+import { adminRoutes } from './admin.routes';
 
 export const routes: Routes = [
-    ...authRoutes,
-    ...inventoryRoutes,
-    ...salesRoutes,
-    ...accountsRoutes,
-    ...settingRoutes,
-    ...docsRoutes
+  ...authRoutes,
+  ...inventoryRoutes,
+  ...salesRoutes,
+  ...accountsRoutes,
+  ...settingRoutes,
+  ...adminRoutes,
+  ...docsRoutes,
 ];

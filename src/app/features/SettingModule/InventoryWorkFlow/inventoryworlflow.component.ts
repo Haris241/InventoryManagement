@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FloatLabel } from "primeng/floatlabel";
+import { FloatLabel } from 'primeng/floatlabel';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,16 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-inventoryworlflow',
-  imports: [CommonModule, FormField, SelectModule, FieldErrorSComponent, FloatLabel, InputTextModule, FormsModule, RouterLink],
+  imports: [
+    CommonModule,
+    FormField,
+    SelectModule,
+    FieldErrorSComponent,
+    FloatLabel,
+    InputTextModule,
+    FormsModule,
+    RouterLink,
+  ],
   templateUrl: './inventoryworlflow.component.html',
   styleUrl: './inventoryworlflow.component.css',
 })
@@ -30,24 +39,24 @@ export class InventoryworlflowComponent {
   postingPointList = signal(enumToOptions(VoucherPostingPoint, true));
   errors = signal<string[]>([]);
 
-
-
   //Initialize
   ngOnInit() {
     this.loadInventoryWorkflow();
-
   }
 
   //Load Client Setting Data
   loadInventoryWorkflow() {
-    this.dataService.getAll<InventoryWorkflowDto>('ClientSetting/inventory-workflow').pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (data: InventoryWorkflowDto) => {
-        this.inventoryWorkflowModel.set(data);
-      },
-      error: (err) => {
-        this.base.handleError(err, err.error?.message);
-      }
-    });
+    this.dataService
+      .getAll<InventoryWorkflowDto>('ClientSetting/inventory-workflow')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data: InventoryWorkflowDto) => {
+          this.inventoryWorkflowModel.set(data);
+        },
+        error: (err) => {
+          this.base.handleError(err, err.error?.message);
+        },
+      });
   }
 
   //Form
@@ -61,17 +70,15 @@ export class InventoryworlflowComponent {
     requirePOForGRN: false,
     enableBarcode: false,
     enableWareHouseLocations: false,
-    postingPoint: VoucherPostingPoint.PurchaseInvoice
+    postingPoint: VoucherPostingPoint.PurchaseInvoice,
   };
   //Signal Model For FormData
   inventoryWorkflowModel = signal<InventoryWorkflowDto>({ ...this.initialModel });
-
 
   // Signal form with validation schema
   inventoryWorkflowForm = form(this.inventoryWorkflowModel, (schemaPath) => {
     required(schemaPath.postingPoint, { message: 'Posting Point is required' });
   });
-
 
   //Update Inventory Workflow
   updateInventoryWorkflow(event: Event) {
@@ -91,23 +98,26 @@ export class InventoryworlflowComponent {
     }
     const formvalue = this.inventoryWorkflowForm().value() as InventoryWorkflowDto;
 
-    this.dataService.edit('ClientSetting/inventory-workflow', formvalue.id, formvalue).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        this.base.globalMessage('success', 'Inventory Workflow Updated Successfully', false);
-        this.submit.set(false);
-        this.formSubmitted.set(false);
-      },
-      error: (err) => {
-        this.base.handleError(err, err.error?.message);
-        this.submit.set(false);
-      }
-    });
+    this.dataService
+      .edit('ClientSetting/inventory-workflow', formvalue.id, formvalue)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          this.base.globalMessage('success', 'Inventory Workflow Updated Successfully', false);
+          this.submit.set(false);
+          this.formSubmitted.set(false);
+        },
+        error: (err) => {
+          this.base.handleError(err, err.error?.message);
+          this.submit.set(false);
+        },
+      });
   }
   //Method to Update Fields For Non supporting Primeng Fields
   updateField<K extends keyof InventoryWorkflowDto>(field: K, value: InventoryWorkflowDto[K]) {
-    this.inventoryWorkflowModel.update(prev => ({
+    this.inventoryWorkflowModel.update((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   }
 
@@ -119,7 +129,10 @@ export class InventoryworlflowComponent {
     }
 
     // 2. Posting at Purchase requires GRN and Gate Entry to be disabled
-    if (s.postingPoint === VoucherPostingPoint.PurchaseOrder && (s.enableGRN || s.enableGateEntry)) {
+    if (
+      s.postingPoint === VoucherPostingPoint.PurchaseOrder &&
+      (s.enableGRN || s.enableGateEntry)
+    ) {
       return 'Posting at Purchase requires GRN and Gate Entry to be disabled.';
     }
 
@@ -130,5 +143,4 @@ export class InventoryworlflowComponent {
 
     return null;
   }
-
 }

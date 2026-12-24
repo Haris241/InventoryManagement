@@ -90,38 +90,106 @@ export interface SalesInvoiceFormLookupsDto {
 }
 
 export interface SalesInvoiceList {
-  id: string; customerName: string; salesInvoiceNumberDisplay: string; salesManName: string | null; invoiceDate: string;
+  id: string;
+  customerName: string;
+  salesInvoiceNumberDisplay: string;
+  salesManName: string | null;
+  invoiceDate: string;
   dueDate: string | null;
-  status: SalesInvoiceStatus; paymentStatus: SalesInvoicePaymentStatus;
-  deliveryStatus: SalesInvoiceDeliveryStatus; invoiceType: SalesInvoiceType;
-  sourceModule: SalesInvoiceSourceModule; paymentMode: PaymentMode | null; totalQuantity: number; grandTotal: number;
-  paidAmount: number; balanceDue: number; isEInvoiced: boolean; isEInvoicePending: boolean;
-  eInvoiceStatus: EInvoiceStatus | null; fbrInvoiceNumber: string | null; eInvoiceErrorMessage: string | null; createdAt: string;
+  status: SalesInvoiceStatus;
+  paymentStatus: SalesInvoicePaymentStatus;
+  deliveryStatus: SalesInvoiceDeliveryStatus;
+  invoiceType: SalesInvoiceType;
+  sourceModule: SalesInvoiceSourceModule;
+  paymentMode: PaymentMode | null;
+  totalQuantity: number;
+  grandTotal: number;
+  paidAmount: number;
+  balanceDue: number;
+  isEInvoiced: boolean;
+  isEInvoicePending: boolean;
+  eInvoiceStatus: EInvoiceStatus | null;
+  fbrInvoiceNumber: string | null;
+  eInvoiceErrorMessage: string | null;
+  createdAt: string;
 }
 
 export interface PosSalesInvoiceListDto {
-  id: string; invoiceNumber: string; invoiceDate: string; customerName: string;
-  paymentMode: PaymentMode | null; status: SalesInvoiceStatus;
-  paymentStatus: SalesInvoicePaymentStatus; totalQuantity: number;
-  grandTotal: number; paidAmount: number; balanceDue: number;
-  fbrInvoiceNumber: string | null; createdAt: string;
+  id: string;
+  invoiceNumber: string;
+  invoiceDate: string;
+  customerName: string;
+  paymentMode: PaymentMode | null;
+  status: SalesInvoiceStatus;
+  paymentStatus: SalesInvoicePaymentStatus;
+  totalQuantity: number;
+  grandTotal: number;
+  paidAmount: number;
+  balanceDue: number;
+  fbrInvoiceNumber: string | null;
+  createdAt: string;
 }
 
-export interface PosSalesInvoiceDto extends SalesInvoiceDto { invoiceType: SalesInvoiceType.Pos; }
+export interface PosSalesInvoiceDto extends SalesInvoiceDto {
+  invoiceType: SalesInvoiceType.Pos;
+}
 export interface SalesInvoiceSearch {
-  id: string | null; customerId: string | null; invoiceType: SalesInvoiceType | null;
-  sourceModule: SalesInvoiceSourceModule | null; status: SalesInvoiceStatus | null;
-  paymentStatus: SalesInvoicePaymentStatus | null; deliveryStatus: SalesInvoiceDeliveryStatus | null;
-  paymentMode: PaymentMode | null; fromDate: string | null; toDate: string | null;
-  fromDateUI: Date | null; toDateUI: Date | null;
-  isEInvoicePending: boolean | null; nextCursor: string | null; previousCursor: string | null;
+  id: string | null;
+  customerId: string | null;
+  invoiceType: SalesInvoiceType | null;
+  sourceModule: SalesInvoiceSourceModule | null;
+  status: SalesInvoiceStatus | null;
+  paymentStatus: SalesInvoicePaymentStatus | null;
+  deliveryStatus: SalesInvoiceDeliveryStatus | null;
+  paymentMode: PaymentMode | null;
+  fromDate: string | null;
+  toDate: string | null;
+  fromDateUI: Date | null;
+  toDateUI: Date | null;
+  isEInvoicePending: boolean | null;
+  nextCursor: string | null;
+  previousCursor: string | null;
 }
 
-export enum SalesInvoiceType { Standard = 0, Pos = 1 }
-export enum SalesInvoiceSourceModule { General = 0, SalesOrder = 1, OutwardGatePass = 2 }
-export enum SalesInvoiceStatus { Draft = 0, Approved = 1, Cancelled = 2 }
-export enum SalesInvoicePaymentStatus { Unpaid = 0, PartiallyPaid = 1, Paid = 2 }
-export enum SalesInvoiceDeliveryStatus { Open = 0, PartiallyDelivered = 1, FullyDelivered = 2, Cancelled = 3 }
-export enum PaymentMode { Cash = 1, Card = 2, BankTransfer = 3, DigitalWallet = 4, Cheque = 5, Credit = 6, Other = 7 }
-export enum EInvoiceProvider { Fbr = 0 }
-export enum EInvoiceStatus { Pending = 0, Submitted = 1, Failed = 2 }
+export enum SalesInvoiceType {
+  Standard = 0,
+  Pos = 1,
+}
+export enum SalesInvoiceSourceModule {
+  General = 0,
+  SalesOrder = 1,
+  OutwardGatePass = 2,
+}
+export enum SalesInvoiceStatus {
+  Draft = 0,
+  Approved = 1,
+  Cancelled = 2,
+}
+export enum SalesInvoicePaymentStatus {
+  Unpaid = 0,
+  PartiallyPaid = 1,
+  Paid = 2,
+}
+export enum SalesInvoiceDeliveryStatus {
+  Open = 0,
+  PartiallyDelivered = 1,
+  FullyDelivered = 2,
+  Cancelled = 3,
+}
+export enum PaymentMode {
+  Cash = 1,
+  Card = 2,
+  BankTransfer = 3,
+  DigitalWallet = 4,
+  Cheque = 5,
+  Credit = 6,
+  Other = 7,
+}
+export enum EInvoiceProvider {
+  Fbr = 0,
+}
+export enum EInvoiceStatus {
+  Pending = 0,
+  Submitted = 1,
+  Failed = 2,
+}

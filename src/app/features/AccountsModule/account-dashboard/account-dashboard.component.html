@@ -1,140 +1,160 @@
 <form (ngSubmit)="OnSearch($event)">
-    <div class="dashboard-toolbar global-div">
-        <div class="heading-block">
-            <h3><span class="gradient-heading">Account Dashboard</span></h3>
-            <p>Account balances and financial activity for the selected fiscal-year period.</p>
-        </div>
-        <div class="toolbar-actions">
-            <p-floatLabel variant="on">
-                <p-select [(ngModel)]="dashboardModel().filterType" [ngModelOptions]="{standalone: true}"
-                    (ngModelChange)="updateField('filterType',$event)" [options]="dashboardFilter()"
-                    optionLabel="name" optionValue="value" class="filter-select" />
-                <label for="filterType">Period</label>
-            </p-floatLabel>
-            <button class="global-button" type="submit" [disabled]="submit()">
-                {{ submit() ? 'Processing...' : 'Apply' }}
-            </button>
-            <button type="button" class="blog-button refresh-button" (click)="refreshData()" [disabled]="submit()">
-                <span class="material-symbols-outlined">refresh</span>Refresh
-            </button>
-        </div>
+  <div class="dashboard-toolbar global-div">
+    <div class="heading-block">
+      <h3><span class="gradient-heading">Account Dashboard</span></h3>
+      <p>Account balances and financial activity for the selected fiscal-year period.</p>
     </div>
+    <div class="toolbar-actions">
+      <p-floatLabel variant="on">
+        <p-select
+          [(ngModel)]="dashboardModel().filterType"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="updateField('filterType', $event)"
+          [options]="dashboardFilter()"
+          optionLabel="name"
+          optionValue="value"
+          class="filter-select"
+        />
+        <label for="filterType">Period</label>
+      </p-floatLabel>
+      <button class="global-button" type="submit" [disabled]="submit()">
+        {{ submit() ? 'Processing...' : 'Apply' }}
+      </button>
+      <button
+        type="button"
+        class="blog-button refresh-button"
+        (click)="refreshData()"
+        [disabled]="submit()"
+      >
+        <span class="material-symbols-outlined">refresh</span>Refresh
+      </button>
+    </div>
+  </div>
 </form>
 
 <!-- Dashboard Content -->
 @if (dashboardData()) {
-<!-- Summary Cards -->
-<div class="dashboard-cards-grid" style="margin-top: 20px;">
+  <!-- Summary Cards -->
+  <div class="dashboard-cards-grid" style="margin-top: 20px">
     @for (card of summaryCards(); track card.title) {
-    <div class="summary-card" [class]="card.accent">
+      <div class="summary-card" [class]="card.accent">
         <div class="card-header">
-            <div class="card-icon">
-                <span class="material-symbols-outlined">{{ card.icon }}</span>
-            </div>
-            <span class="card-title">{{ card.title }}</span>
+          <div class="card-icon">
+            <span class="material-symbols-outlined">{{ card.icon }}</span>
+          </div>
+          <span class="card-title">{{ card.title }}</span>
         </div>
-        <div class="card-amount">{{ card.amount | number:'1.2-2' }}</div>
-        <span class="card-badge" [class.badge-dr]="card.balanceType === 'Dr'"
-            [class.badge-cr]="card.balanceType === 'Cr'">
-            {{ card.balanceType }}
+        <div class="card-amount">{{ card.amount | number: '1.2-2' }}</div>
+        <span
+          class="card-badge"
+          [class.badge-dr]="card.balanceType === 'Dr'"
+          [class.badge-cr]="card.balanceType === 'Cr'"
+        >
+          {{ card.balanceType }}
         </span>
-    </div>
+      </div>
     }
-</div>
+  </div>
 
-<!-- Net Profit -->
-<div class="profit-card" [class.profit]="isProfit()" [class.loss]="!isProfit()">
+  <!-- Net Profit -->
+  <div class="profit-card" [class.profit]="isProfit()" [class.loss]="!isProfit()">
     <div class="profit-inner">
-        <div class="profit-label">
-            <div class="profit-icon">
-                <span class="material-symbols-outlined">
-                    {{ isProfit() ? 'trending_up' : 'trending_down' }}
-                </span>
-            </div>
-            <span class="profit-title">{{ isProfit() ? 'Net Profit' : 'Net Loss' }}</span>
+      <div class="profit-label">
+        <div class="profit-icon">
+          <span class="material-symbols-outlined">
+            {{ isProfit() ? 'trending_up' : 'trending_down' }}
+          </span>
         </div>
-        <div class="profit-value">
-            <span class="profit-amount">{{ dashboardData()!.netProfit.amount | number:'1.2-2' }}</span>
-            <span class="card-badge" [class.badge-cr]="isProfit()" [class.badge-dr]="!isProfit()">
-                {{ dashboardData()!.netProfit.balanceType }}
-            </span>
-        </div>
+        <span class="profit-title">{{ isProfit() ? 'Net Profit' : 'Net Loss' }}</span>
+      </div>
+      <div class="profit-value">
+        <span class="profit-amount">{{ dashboardData()!.netProfit.amount | number: '1.2-2' }}</span>
+        <span class="card-badge" [class.badge-cr]="isProfit()" [class.badge-dr]="!isProfit()">
+          {{ dashboardData()!.netProfit.balanceType }}
+        </span>
+      </div>
     </div>
-</div>
+  </div>
 
-<!-- Top Accounts -->
-<div class="two-col-grid">
+  <!-- Top Accounts -->
+  <div class="two-col-grid">
     <!-- Receivable -->
     <div class="accounts-panel receivable">
-        <div class="panel-title">
-            <span class="material-symbols-outlined">arrow_downward</span>
-            Top Accounts Receivable
-        </div>
-        @if (dashboardData()!.topAccountsReceivable.length > 0) {
+      <div class="panel-title">
+        <span class="material-symbols-outlined">arrow_downward</span>
+        Top Accounts Receivable
+      </div>
+      @if (dashboardData()!.topAccountsReceivable.length > 0) {
         @for (acc of dashboardData()!.topAccountsReceivable; track acc.name; let i = $index) {
-        <div class="account-row">
+          <div class="account-row">
             <span class="account-rank">{{ i + 1 }}</span>
             <span class="account-name">{{ acc.name }}</span>
-            <span class="account-amount">{{ acc.balance.amount | number:'1.2-2' }}</span>
-            <span class="account-type" [class.type-dr]="acc.balance.balanceType === 'Dr'"
-                [class.type-cr]="acc.balance.balanceType === 'Cr'">
-                {{ acc.balance.balanceType }}
+            <span class="account-amount">{{ acc.balance.amount | number: '1.2-2' }}</span>
+            <span
+              class="account-type"
+              [class.type-dr]="acc.balance.balanceType === 'Dr'"
+              [class.type-cr]="acc.balance.balanceType === 'Cr'"
+            >
+              {{ acc.balance.balanceType }}
             </span>
-        </div>
+          </div>
         }
-        } @else {
+      } @else {
         <div class="empty-list">No receivable accounts found</div>
-        }
+      }
     </div>
 
     <!-- Payable -->
     <div class="accounts-panel payable">
-        <div class="panel-title">
-            <span class="material-symbols-outlined">arrow_upward</span>
-            Top Accounts Payable
-        </div>
-        @if (dashboardData()!.topAccountsPayable.length > 0) {
+      <div class="panel-title">
+        <span class="material-symbols-outlined">arrow_upward</span>
+        Top Accounts Payable
+      </div>
+      @if (dashboardData()!.topAccountsPayable.length > 0) {
         @for (acc of dashboardData()!.topAccountsPayable; track acc.name; let i = $index) {
-        <div class="account-row">
+          <div class="account-row">
             <span class="account-rank">{{ i + 1 }}</span>
             <span class="account-name">{{ acc.name }}</span>
-            <span class="account-amount">{{ acc.balance.amount | number:'1.2-2' }}</span>
-            <span class="account-type" [class.type-dr]="acc.balance.balanceType === 'Dr'"
-                [class.type-cr]="acc.balance.balanceType === 'Cr'">
-                {{ acc.balance.balanceType }}
+            <span class="account-amount">{{ acc.balance.amount | number: '1.2-2' }}</span>
+            <span
+              class="account-type"
+              [class.type-dr]="acc.balance.balanceType === 'Dr'"
+              [class.type-cr]="acc.balance.balanceType === 'Cr'"
+            >
+              {{ acc.balance.balanceType }}
             </span>
-        </div>
+          </div>
         }
-        } @else {
+      } @else {
         <div class="empty-list">No payable accounts found</div>
-        }
+      }
     </div>
-</div>
+  </div>
 
-<!-- Charts -->
-<div class="charts-scroll-wrapper">
-  <div class="two-col-grid">
+  <!-- Charts -->
+  <div class="charts-scroll-wrapper">
+    <div class="two-col-grid">
       <!-- Revenue vs Expense Trend -->
       <div class="chart-panel">
-          <div class="panel-title">
-              <span class="material-symbols-outlined">show_chart</span>
-              Revenue vs Expense Trend
-          </div>
-          <div class="chart-container">
-              <canvas #trendChart></canvas>
-          </div>
+        <div class="panel-title">
+          <span class="material-symbols-outlined">show_chart</span>
+          Revenue vs Expense Trend
+        </div>
+        <div class="chart-container">
+          <canvas #trendChart></canvas>
+        </div>
       </div>
 
       <!-- Expense Breakdown -->
       <div class="chart-panel">
-          <div class="panel-title">
-              <span class="material-symbols-outlined">donut_large</span>
-              Expense Breakdown
-          </div>
-          <div class="chart-container">
-              <canvas #breakdownChart></canvas>
-          </div>
+        <div class="panel-title">
+          <span class="material-symbols-outlined">donut_large</span>
+          Expense Breakdown
+        </div>
+        <div class="chart-container">
+          <canvas #breakdownChart></canvas>
+        </div>
       </div>
+    </div>
   </div>
-</div>
 }

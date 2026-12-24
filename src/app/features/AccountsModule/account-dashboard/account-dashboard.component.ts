@@ -1,7 +1,21 @@
-import { Component, computed, DestroyRef, effect, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  OnDestroy,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DataLayerService } from '../../../services/data-layer.service';
 import { BaseApiService } from '../../../services/base-api.service';
-import { AccountDashBoardData, AccountDashboardFilterType, AccountsDashBoardSearch } from '../../../Models/Accouting/AccountDashboard.model';
+import {
+  AccountDashBoardData,
+  AccountDashboardFilterType,
+  AccountsDashBoardSearch,
+} from '../../../Models/Accouting/AccountDashboard.model';
 import { form } from '@angular/forms/signals';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FloatLabel } from 'primeng/floatlabel';
@@ -21,7 +35,7 @@ import {
   ArcElement,
   Tooltip,
   Legend,
-  Filler
+  Filler,
 } from 'chart.js';
 
 // Tree-shakeable registration — only what we use
@@ -35,7 +49,7 @@ Chart.register(
   ArcElement,
   Tooltip,
   Legend,
-  Filler
+  Filler,
 );
 
 @Component({
@@ -65,10 +79,34 @@ export class AccountDashboardComponent implements OnDestroy {
     const data = this.dashboardData();
     if (!data) return [];
     return [
-      { title: 'Total Cash', icon: 'payments', amount: data.totalCash.amount, balanceType: data.totalCash.balanceType, accent: 'accent-emerald' },
-      { title: 'Total Bank', icon: 'account_balance', amount: data.totalBank.amount, balanceType: data.totalBank.balanceType, accent: 'accent-blue' },
-      { title: 'Total Revenue', icon: 'trending_up', amount: data.totalRevenue.amount, balanceType: data.totalRevenue.balanceType, accent: 'accent-violet' },
-      { title: 'Total Expenses', icon: 'receipt_long', amount: data.totalExpenses.amount, balanceType: data.totalExpenses.balanceType, accent: 'accent-rose' },
+      {
+        title: 'Total Cash',
+        icon: 'payments',
+        amount: data.totalCash.amount,
+        balanceType: data.totalCash.balanceType,
+        accent: 'accent-emerald',
+      },
+      {
+        title: 'Total Bank',
+        icon: 'account_balance',
+        amount: data.totalBank.amount,
+        balanceType: data.totalBank.balanceType,
+        accent: 'accent-blue',
+      },
+      {
+        title: 'Total Revenue',
+        icon: 'trending_up',
+        amount: data.totalRevenue.amount,
+        balanceType: data.totalRevenue.balanceType,
+        accent: 'accent-violet',
+      },
+      {
+        title: 'Total Expenses',
+        icon: 'receipt_long',
+        amount: data.totalExpenses.amount,
+        balanceType: data.totalExpenses.balanceType,
+        accent: 'accent-rose',
+      },
     ];
   });
 
@@ -89,7 +127,6 @@ export class AccountDashboardComponent implements OnDestroy {
     });
   }
 
-
   ngOnInit(): void {
     this.loadDasboardData();
   }
@@ -97,7 +134,6 @@ export class AccountDashboardComponent implements OnDestroy {
   private readonly initialModel: AccountsDashBoardSearch = {
     refresh: false,
     filterType: AccountDashboardFilterType.YearToDate,
-
   };
   //Signal Model For FormData
   dashboardModel = signal<AccountsDashBoardSearch>({ ...this.initialModel });
@@ -106,10 +142,13 @@ export class AccountDashboardComponent implements OnDestroy {
   dashboardForm = form(this.dashboardModel);
 
   //Method to Update Fields For Non supporting Primeng Fields
-  updateField<K extends keyof AccountsDashBoardSearch>(field: K, value: AccountsDashBoardSearch[K]) {
-    this.dashboardModel.update(prev => ({
+  updateField<K extends keyof AccountsDashBoardSearch>(
+    field: K,
+    value: AccountsDashBoardSearch[K],
+  ) {
+    this.dashboardModel.update((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   }
   loadDasboardData() {
@@ -118,20 +157,24 @@ export class AccountDashboardComponent implements OnDestroy {
 
     this.submit.set(true);
 
-    this.dataService.getAllPost<AccountDashBoardData, AccountsDashBoardSearch>('Dashboard/GetAccountsDashboardData', formValue).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (data) => {
-        this.dashboardData.set(data);
-        this.submit.set(false);
-        this.updateField("refresh", false);
-
-      },
-      error: (err) => {
-        this.base.handleError(err, err.error.message);
-        this.submit.set(false);
-        this.updateField("refresh", false);
-
-      }
-    });
+    this.dataService
+      .getAllPost<AccountDashBoardData, AccountsDashBoardSearch>(
+        'Dashboard/GetAccountsDashboardData',
+        formValue,
+      )
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data) => {
+          this.dashboardData.set(data);
+          this.submit.set(false);
+          this.updateField('refresh', false);
+        },
+        error: (err) => {
+          this.base.handleError(err, err.error.message);
+          this.submit.set(false);
+          this.updateField('refresh', false);
+        },
+      });
   }
 
   //Search Method
@@ -141,7 +184,7 @@ export class AccountDashboardComponent implements OnDestroy {
 
   //Refresh Method
   refreshData() {
-    this.updateField("refresh", true);
+    this.updateField('refresh', true);
     this.loadDasboardData();
   }
 
@@ -155,9 +198,9 @@ export class AccountDashboardComponent implements OnDestroy {
     }
 
     const trend = data.revenueExpenseTrend || [];
-    const labels = trend.map(p => this.formatPeriod(p.period));
-    const revenueData = trend.map(p => p.revenue);
-    const expenseData = trend.map(p => p.expense);
+    const labels = trend.map((p) => this.formatPeriod(p.period));
+    const revenueData = trend.map((p) => p.revenue);
+    const expenseData = trend.map((p) => p.expense);
 
     this.trendChart = new Chart(canvas, {
       type: 'line',
@@ -185,8 +228,8 @@ export class AccountDashboardComponent implements OnDestroy {
             pointBackgroundColor: '#f43f5e',
             tension: 0.35,
             fill: true,
-          }
-        ]
+          },
+        ],
       },
       options: {
         responsive: true,
@@ -203,7 +246,7 @@ export class AccountDashboardComponent implements OnDestroy {
               pointStyle: 'circle',
               padding: 16,
               font: { size: 12 },
-            }
+            },
           },
           tooltip: {
             backgroundColor: '#1e1e22',
@@ -213,7 +256,7 @@ export class AccountDashboardComponent implements OnDestroy {
             borderWidth: 1,
             cornerRadius: 8,
             padding: 10,
-          }
+          },
         },
         scales: {
           x: {
@@ -223,9 +266,9 @@ export class AccountDashboardComponent implements OnDestroy {
           y: {
             ticks: { color: '#71717a', font: { size: 11 } },
             grid: { color: 'rgba(255,255,255,0.04)' },
-          }
-        }
-      }
+          },
+        },
+      },
     });
   }
 
@@ -237,25 +280,35 @@ export class AccountDashboardComponent implements OnDestroy {
     }
 
     const breakdown = data.expenseBreakdown || [];
-    const labels = breakdown.map(b => b.categoryName);
-    const amounts = breakdown.map(b => b.amount);
+    const labels = breakdown.map((b) => b.categoryName);
+    const amounts = breakdown.map((b) => b.amount);
 
     const palette = [
-      '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#f43f5e',
-      '#6366f1', '#14b8a6', '#e879f9', '#fb923c', '#38bdf8',
+      '#8b5cf6',
+      '#3b82f6',
+      '#10b981',
+      '#f59e0b',
+      '#f43f5e',
+      '#6366f1',
+      '#14b8a6',
+      '#e879f9',
+      '#fb923c',
+      '#38bdf8',
     ];
 
     this.breakdownChart = new Chart(canvas, {
       type: 'doughnut',
       data: {
         labels,
-        datasets: [{
-          data: amounts,
-          backgroundColor: palette.slice(0, labels.length),
-          borderColor: '#17171a',
-          borderWidth: 2,
-          hoverOffset: 6,
-        }]
+        datasets: [
+          {
+            data: amounts,
+            backgroundColor: palette.slice(0, labels.length),
+            borderColor: '#17171a',
+            borderWidth: 2,
+            hoverOffset: 6,
+          },
+        ],
       },
       options: {
         responsive: true,
@@ -270,7 +323,7 @@ export class AccountDashboardComponent implements OnDestroy {
               pointStyle: 'circle',
               padding: 14,
               font: { size: 11 },
-            }
+            },
           },
           tooltip: {
             backgroundColor: '#1e1e22',
@@ -280,15 +333,28 @@ export class AccountDashboardComponent implements OnDestroy {
             borderWidth: 1,
             cornerRadius: 8,
             padding: 10,
-          }
-        }
-      }
+          },
+        },
+      },
     });
   }
 
   private formatPeriod(period: string): string {
     const [year, month] = period.split('-').map(Number);
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return `${months[month - 1]} ${year.toString().slice(-2)}`;
   }
 
