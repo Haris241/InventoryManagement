@@ -26,6 +26,7 @@ export class BaseApiService {
 
   isLoggedIn = signal<boolean>(this.hasToken());
   roles = signal<string[]>(this.readRolesFromToken());
+  userName = signal<string>(this.readUserNameFromToken());
   private isrefeshing = false;
   private refreshTokenSubject = new BehaviorSubject<string | null>(null);
   private sinalIr = inject(SignalIrService);
@@ -63,11 +64,13 @@ export class BaseApiService {
   setToken(accessToken: string, roles?: string[]) {
     localStorage.setItem('access_token', accessToken);
     this.roles.set(roles?.length ? roles : this.extractRoles(accessToken));
+    this.userName.set(this.extractUserName(accessToken));
     this.isLoggedIn.set(true);
   }
   logout() {
     localStorage.removeItem('access_token');
     this.roles.set([]);
+    this.userName.set('');
     this.sinalIr.stopConnection();
     this.isLoggedIn.set(false);
     this.routee.navigate(['/login']);
@@ -83,6 +86,32 @@ export class BaseApiService {
   private readRolesFromToken(): string[] {
     const token = this.hasToken() ? localStorage.getItem('access_token') : null;
     return token ? this.extractRoles(token) : [];
+  }
+
+  private readUserNameFromToken(): string {
+    const token = this.hasToken() ? localStorage.getItem('access_token') : null;
+    return token ? this.extractUserName(token) : '';
+  }
+
+  private extractUserName(token: string): string {
+    try {
+      const payload = token.split('.')[1];
+      if (!payload) return '';
+
+      const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const decoded = JSON.parse(
+        atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')),
+      );
+      const name =
+        decoded['name'] ??
+        decoded['unique_name'] ??
+        decoded['preferred_username'] ??
+        decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
+
+      return typeof name === 'string' ? name : '';
+    } catch {
+      return '';
+    }
   }
 
   private extractRoles(token: string): string[] {

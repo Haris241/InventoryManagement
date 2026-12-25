@@ -1,20 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { BaseApiService } from '../../../services/base-api.service';
-import { DataLayerService } from '../../../services/data-layer.service';
+import { ProfileMenuComponent } from '../../../shared/profile-menu/profile-menu.component';
 
 @Component({
   selector: 'app-admin-layout',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, ProfileMenuComponent],
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.css',
 })
-export class AdminLayoutComponent {
-  private base = inject(BaseApiService);
-  private data = inject(DataLayerService);
-  logout() {
-    this.data
-      .createResponse<void, unknown>('Auth/logout')
-      .subscribe({ next: () => this.base.logout(), error: () => this.base.logout() });
-  }
-}
+export class AdminLayoutComponent {}

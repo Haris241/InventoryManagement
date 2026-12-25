@@ -1,0 +1,50 @@
+<button
+  type="button"
+  class="profile-trigger"
+  [class.profile-trigger-collapsed]="collapsed()"
+  [attr.aria-label]="'Open profile menu for ' + (base.userName() || 'Account')"
+  [attr.aria-expanded]="isOpen()"
+  (click)="toggle()"
+>
+  <span class="profile-avatar" aria-hidden="true">{{ initials() }}</span>
+  @if (!collapsed()) {
+    <span class="profile-trigger-name">{{ base.userName() || 'Account' }}</span>
+    <span class="material-symbols-outlined profile-trigger-more" aria-hidden="true">
+      more_vert
+    </span>
+  }
+</button>
+
+@if (isOpen()) {
+  <div class="profile-dialog-backdrop" (click)="close()">
+    <section
+      class="profile-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="profile-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="profile-dialog-close"
+        aria-label="Close profile menu"
+        (click)="close()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <span class="profile-avatar profile-avatar-large" aria-hidden="true">{{ initials() }}</span>
+      <h2 id="profile-dialog-title">{{ base.userName() || 'Account' }}</h2>
+      <p class="profile-dialog-caption">{{ profileDescription() }}</p>
+      <div class="profile-dialog-actions">
+        <a routerLink="/change-password" (click)="close()">
+          <span class="material-symbols-outlined" aria-hidden="true">key</span>
+          Change password
+        </a>
+        <button type="button" (click)="logout()">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          Log out
+        </button>
+      </div>
+    </section>
+  </div>
+}

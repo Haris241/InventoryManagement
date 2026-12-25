@@ -88,22 +88,7 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <div class="nav-link">
-          <a routerLink="/change-password" class="flex items-center">
-            <span class="material-symbols-outlined ps-3">key</span>
-            @if (!isCollapsed()) {
-              <span class="custom">Change Password</span>
-            }
-          </a>
-        </div>
-        <div class="nav-link">
-          <button (click)="ConifmationLogout()">
-            <span class="material-symbols-outlined ps-3">logout</span>
-            @if (!isCollapsed()) {
-              <span class="custom">Logout</span>
-            }
-          </button>
-        </div>
+        <app-profile-menu [collapsed]="isCollapsed()" />
       </div>
     }
   </aside>
