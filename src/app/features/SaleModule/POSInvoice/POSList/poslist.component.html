@@ -119,8 +119,11 @@
           <div class="flex items-center gap-2">
             <button type="button" (click)="receipt(row.id)" title="Print receipt">
               <span class="material-symbols-outlined icon-color">receipt_long</span></button
-            ><button type="button" (click)="invoiceReport(row.id)" title="Print invoice">
+            ><button type="button" (click)="invoiceReport(row.id)" title="Print A4 invoice">
               <span class="material-symbols-outlined icon-color">description</span>
+            </button>
+            <button type="button" (click)="invoiceReport(row.id, true)" title="Print detailed landscape invoice">
+              <span class="material-symbols-outlined icon-color">view_week</span>
             </button>
           </div>
         </td>

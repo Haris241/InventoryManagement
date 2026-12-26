@@ -143,8 +143,11 @@
             } @else if (row.status === status.Approved) {
               <button type="button" (click)="cancel(row.id)">Cancel</button>
             }
-            <button type="button" (click)="report(row.id, false)" title="Print">
+            <button type="button" (click)="report(row.id, false)" title="Print A4 invoice">
               <span class="material-symbols-outlined icon-color">description</span>
+            </button>
+            <button type="button" (click)="report(row.id, true)" title="Print detailed landscape invoice">
+              <span class="material-symbols-outlined icon-color">view_week</span>
             </button>
           </div>
         </td>

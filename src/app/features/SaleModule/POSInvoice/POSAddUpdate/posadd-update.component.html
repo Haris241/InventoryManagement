@@ -163,6 +163,9 @@
             /><label>Product *</label></p-floatLabel
           >
         </div>
+        @if (enableEInvoice() && line.selectedProductVariant) {
+          <div class="text-sm">Tax rate: {{ line.selectedProductVariant.taxRate ?? "Required" }} · HS code: {{ line.selectedProductVariant.hsCode || "Required" }}</div>
+        }
         <div class="w-[calc(50%-0.25rem)] lg:w-24">
           <p-floatLabel variant="on"
             ><input

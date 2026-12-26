@@ -35,6 +35,8 @@ export interface SalesInvoiceLineDto {
   quantity: number | null;
   rate: number | null;
   discountPercentage: number | null;
+  taxRate?: number | null;
+  hsCode?: string | null;
   taxId: number | null;
   taxAmount: number | null;
   deliveredQuantity: number | null;

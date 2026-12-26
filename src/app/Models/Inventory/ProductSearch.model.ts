@@ -5,4 +5,6 @@ export interface ProductVariantSearchDto {
     barcode: string;
     uom: string;
     cost: number;
+    taxRate?: number | null;
+    hsCode?: string | null;
 }

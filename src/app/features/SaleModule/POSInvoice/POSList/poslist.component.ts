@@ -125,10 +125,10 @@ export class POSListComponent {
       },
     });
   }
-  invoiceReport(id: string) {
+  invoiceReport(id: string, landscape = false) {
     const tab = openLoadingTab();
-    this.data.getReport('SaleInvoice/report', `${id}?landscape=false`).subscribe({
-      next: (b) => showBlobInTab(tab, b, `POS-Invoice-${id}.pdf`),
+    this.data.getReport('SaleInvoice/report', `${id}?landscape=${landscape}`).subscribe({
+      next: (b) => showBlobInTab(tab, b, `POS-${landscape ? "Detailed" : "Invoice"}-${id}.pdf`),
       error: (e) => {
         tab?.close();
         this.base.handleError(e, e.error?.message);

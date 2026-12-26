@@ -21,6 +21,8 @@ import { SaleInvoiceService } from '../../../../services/Sale/SaleInvoice.servic
 import { ProductSearchService } from '../../../../services/Inventory/ProductSearch.service';
 import { PaginationService } from '../../../../services/pagination.service';
 import { BaseApiService } from '../../../../services/base-api.service';
+import { showBlobInTab } from '../../../../shared/Utility';
+import { DataLayerService } from '../../../../services/data-layer.service';
 import { validateDecimalPlaces } from '../../../../shared/validators/decimal.validator';
 
 @Component({
@@ -38,6 +40,7 @@ import { validateDecimalPlaces } from '../../../../shared/validators/decimal.val
   styleUrl: './posadd-update.component.css',
 })
 export class POSAddUpdateComponent {
+  private data = inject(DataLayerService);
   private svc = inject(SaleInvoiceService);
   private destroy = inject(DestroyRef);
   private base = inject(BaseApiService);
@@ -58,9 +61,10 @@ export class POSAddUpdateComponent {
   submitted = signal(false);
   errors = signal<string[]>([]);
   customers = this.pagination.autoSearchDropdown<AutoDropdown>('SalesDropDown/CustomersList');
-  products = this.pagination.autoSearchDropdown<ProductVariantSearchDto>(
-    'DropDowns/ProductsVariants',
-  );
+  enableEInvoice = signal(false);
+  private standardProducts = this.pagination.autoSearchDropdown<ProductVariantSearchDto>('DropDowns/ProductsVariants');
+  private eInvoiceProducts = this.pagination.autoSearchDropdown<ProductVariantSearchDto>('DropDowns/ProductsVariantsEInvoice');
+  get products() { return this.enableEInvoice() ? this.eInvoiceProducts : this.standardProducts; }
   form = form(this.model, (s) => {
     required(s.customerId, { message: 'Customer is required' });
     required(s.invoiceDateUI, { message: 'Invoice date is required' });
@@ -104,6 +108,7 @@ export class POSAddUpdateComponent {
           this.taxes.set(r.taxes);
           this.negativeStock.set(r.enableNegativeStock);
           this.enableLocations.set(r.enableLocations);
+          this.enableEInvoice.set(r.enableEInvoice);
         },
         error: (e) => this.base.handleError(e, e.error?.message),
       });
@@ -196,7 +201,16 @@ export class POSAddUpdateComponent {
           error: () => this.setLine(i, 'availableQuantity', 0),
         });
   }
+  private missingEInvoiceDetails(l: SalesInvoiceLineDto) {
+    const p = l.selectedProductVariant;
+    return this.enableEInvoice() && !!l.productVariantId && (p?.taxRate == null || !p.hsCode?.trim());
+  }
   addLine() {
+    if (this.model().lines.some(l => this.missingEInvoiceDetails(l))) {
+      this.errors.set(["Tax rate and HS code are required for e-invoicing."]);
+      return;
+    }
+    this.errors.set([]);
     this.model.update((x) => ({ ...x, lines: [...x.lines, this.svc.createLine()] }));
   }
   removeLine(i: number) {
@@ -225,16 +239,24 @@ export class POSAddUpdateComponent {
       this.form().markAsTouched();
       return;
     }
+    if (this.model().lines.some(l => this.missingEInvoiceDetails(l))) {
+      this.errors.set(["Tax rate and HS code are required for e-invoicing."]);
+      return;
+    }
     if (!this.model().lines.some((l) => l.productVariantId)) {
       this.errors.set(['Add at least one product line.']);
       return;
     }
+    const receiptTab = this.enableEInvoice() ? window.open("", "_blank") : null;
     this.busy.set(true);
     this.svc
       .save({ ...this.model(), invoiceType: SalesInvoiceType.Pos, sourceModule: 0 }, this.editing())
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
-        next: () => {
+        next: (result) => {
+          const id = result?.id ?? this.model().id;
+          if (this.enableEInvoice() && id) this.openReceipt(id, receiptTab);
+          else receiptTab?.close();
           this.base.globalMessage(
             'success',
             this.editing() ? 'POS Invoice Updated Successfully' : 'POS Invoice Added Successfully',
@@ -249,10 +271,17 @@ export class POSAddUpdateComponent {
           }
         },
         error: (e) => {
+          receiptTab?.close();
           this.base.handleError(e, e.error?.message);
           this.busy.set(false);
         },
       });
+  }
+  private openReceipt(id: string, tab: Window | null) {
+    this.data.getReport("SaleInvoice/pos/receipt", id).subscribe({
+      next: b => showBlobInTab(tab, b, `POS-Receipt-${id}.pdf`),
+      error: e => { tab?.close(); this.base.handleError(e, e.error?.message); },
+    });
   }
   private bind(d: SalesInvoiceDto) {
     d.invoiceDateUI = d.invoiceDate ? new Date(d.invoiceDate) : new Date();
@@ -266,6 +295,8 @@ export class POSAddUpdateComponent {
         uom: l.uom,
         sku: '',
         cost: 0,
+        taxRate: l.taxRate,
+        hsCode: l.hsCode,
       },
     }));
     this.model.set({ ...d, invoiceType: SalesInvoiceType.Pos });
