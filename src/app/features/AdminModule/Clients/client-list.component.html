@@ -6,12 +6,34 @@
     <hr class="second-color" />
   </div>
 
+  <form class="client-filters" (ngSubmit)="applyFilters()">
+    <label>
+      Search clients
+      <input
+        type="search"
+        placeholder="Name, email, or phone"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        name="search"
+      />
+    </label>
+    <label>
+      Status
+      <select
+        [ngModel]="statusFilter()"
+        (ngModelChange)="statusFilter.set($event)"
+        name="statusFilter"
+      >
+        <option value="all">All clients</option>
+        <option value="active">Active</option>
+        <option value="inactive">Suspended</option>
+      </select>
+    </label>
+    <button class="global-button" type="submit">Apply filters</button>
+  </form>
+
   <div class="w-full">
-    <p-table
-      [value]="clients()"
-      [loading]="loading()"
-      [tableStyle]="{ 'min-width': '50rem' }"
-    >
+    <p-table [value]="clients()" [loading]="loading()" [tableStyle]="{ 'min-width': '50rem' }">
       <ng-template pTemplate="header">
         <tr>
           <th>Client</th>
@@ -48,4 +70,12 @@
       </ng-template>
     </p-table>
   </div>
+  <nav class="client-pagination" aria-label="Client pages">
+    <button type="button" [disabled]="!hasPreviousPage() || loading()" (click)="previousPage()">
+      Previous
+    </button>
+    <button type="button" [disabled]="!hasNextPage() || loading()" (click)="nextPage()">
+      Next
+    </button>
+  </nav>
 </div>

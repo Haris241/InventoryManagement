@@ -1,0 +1,249 @@
+.contact-inbox {
+  color: var(--White);
+}
+
+.inbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--Outline);
+}
+
+.inbox-header h1,
+.inbox-header p {
+  margin: 0;
+}
+
+.inbox-header p {
+  margin-top: 5px;
+  color: color-mix(in srgb, var(--White) 68%, transparent);
+}
+
+.refresh-button,
+.filter-submit,
+.mark-read-button,
+.inbox-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--Outline);
+  border-radius: 8px;
+  background: var(--DivColour);
+  color: var(--White);
+  font: inherit;
+  cursor: pointer;
+}
+
+.refresh-button:hover,
+.filter-submit:hover,
+.mark-read-button:hover,
+.inbox-pagination button:not(:disabled):hover {
+  border-color: var(--MainColour);
+}
+
+.inbox-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(150px, 220px) auto;
+  align-items: end;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.filter-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--Outline);
+  border-radius: 8px;
+  background: var(--DivColour);
+  color: var(--White);
+  font: inherit;
+  font-weight: 400;
+}
+
+.filter-submit {
+  border-color: var(--MainColour);
+}
+
+.message-list {
+  display: grid;
+  gap: 14px;
+}
+
+.message-card {
+  padding: 18px;
+  border: 1px solid var(--Outline);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--DivColour) 88%, transparent);
+}
+
+.message-card-unread {
+  border-left: 3px solid var(--MainColour);
+}
+
+.message-heading,
+.message-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.message-heading {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.message-title {
+  min-width: 0;
+}
+
+.message-title h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.message-heading time {
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--White) 62%, transparent);
+  font-size: 12px;
+}
+
+.read-indicator {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--White) 35%, transparent);
+}
+
+.read-indicator-unread {
+  background: var(--MainColour);
+}
+
+.message-status {
+  padding: 3px 8px;
+  border: 1px solid var(--Outline);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--White) 70%, transparent);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.message-status-unread {
+  border-color: color-mix(in srgb, var(--MainColour) 50%, var(--Outline));
+  color: var(--MainColour);
+}
+
+.sender-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-top: 13px;
+  color: color-mix(in srgb, var(--White) 70%, transparent);
+  font-size: 13px;
+}
+
+.sender-details a {
+  color: var(--MainColour);
+  text-decoration: none;
+}
+
+.sender-details a:hover {
+  text-decoration: underline;
+}
+
+.message-body {
+  margin: 15px 0 0;
+  padding: 13px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--White) 4%, transparent);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.mark-read-button {
+  border-color: color-mix(in srgb, var(--MainColour) 55%, var(--Outline));
+  color: var(--MainColour);
+}
+
+.mark-read-button:disabled,
+.inbox-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.inbox-state {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 48px 16px;
+  color: color-mix(in srgb, var(--White) 65%, transparent);
+  text-align: center;
+}
+
+.inbox-state .material-symbols-outlined {
+  color: var(--MainColour);
+  font-size: 34px;
+}
+
+.inbox-state strong {
+  color: var(--White);
+}
+
+.inbox-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.inbox-pagination button {
+  min-height: 36px;
+}
+
+.inbox-pagination > span {
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .inbox-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inbox-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .message-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .message-title {
+    flex-wrap: wrap;
+  }
+}

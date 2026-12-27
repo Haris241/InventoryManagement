@@ -1,0 +1,102 @@
+<section class="price-page global-div p-5">
+  <header class="price-page-header">
+    <div>
+      <h1 class="text-2xl font-semibold"><span class="gradient-heading">Module prices</span></h1>
+      <p>Review billing cycles, prices, discounts, and effective dates.</p>
+    </div>
+    <a
+      class="global-button"
+      [routerLink]="['/Admin/module-prices/add']"
+      [queryParams]="{ moduleId: moduleId() }"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Add price
+    </a>
+  </header>
+
+  <div class="price-filter">
+    <label for="price-search">Search</label>
+    <input
+      id="price-search"
+      type="search"
+      placeholder="Module or currency"
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+    />
+    <label for="price-status">Status</label>
+    <select
+      id="price-status"
+      [value]="activeFilter()"
+      (change)="activeFilter.set($any($event.target).value)"
+    >
+      <option value="all">All prices</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+    <button class="global-button secondary-button" type="button" (click)="loadPrices()">
+      Refresh
+    </button>
+    <button class="global-button secondary-button" type="button" (click)="applyFilters()">
+      Apply filters
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="price-empty-state">Loading prices…</div>
+  } @else if (prices().length === 0) {
+    <div class="price-empty-state">No module prices found for this filter.</div>
+  } @else {
+    <div class="price-table-wrap">
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Billing cycle</th>
+            <th>List price</th>
+            <th>Discount</th>
+            <th>Final price</th>
+            <th>Effective period</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (price of prices(); track price.id) {
+            <tr>
+              <td>
+                <strong>{{ price.moduleName }}</strong
+                ><small>{{ price.moduleCode }}</small>
+              </td>
+              <td>{{ price.billingCycleName }}</td>
+              <td>{{ price.currencyCode }} {{ price.amount | number: '1.2-2' }}</td>
+              <td>{{ price.discountPercent ?? 0 }}%</td>
+              <td>{{ price.currencyCode }} {{ price.finalAmount | number: '1.2-2' }}</td>
+              <td>
+                {{ price.effectiveFromUtc | date: 'mediumDate' }}
+                –
+                {{
+                  price.effectiveToUtc ? (price.effectiveToUtc | date: 'mediumDate') : 'No end date'
+                }}
+              </td>
+              <td>
+                <span class="price-status" [class.price-status-active]="price.isActive">
+                  {{ price.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td><a [routerLink]="['/Admin/module-prices/edit', price.id]">Edit</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <nav class="price-pagination" aria-label="Module price pages">
+    <button type="button" [disabled]="!hasPreviousPage() || loading()" (click)="previousPage()">
+      Previous
+    </button>
+    <button type="button" [disabled]="!hasNextPage() || loading()" (click)="nextPage()">
+      Next
+    </button>
+  </nav>
+</section>

@@ -1,0 +1,109 @@
+<section class="admin-page global-div p-5">
+  <header class="admin-page-header">
+    <div>
+      <h1 class="text-2xl font-semibold"><span class="gradient-heading">Modules</span></h1>
+      <p>Manage platform modules and their availability.</p>
+    </div>
+    <a class="global-button" routerLink="/Admin/modules/add">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Add module
+    </a>
+  </header>
+
+  <div class="module-toolbar">
+    <label for="module-search">Search modules</label>
+    <input
+      id="module-search"
+      type="search"
+      class="global-input"
+      placeholder="Search by name, code, or description"
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+    />
+    <label for="module-status">Status</label>
+    <select
+      id="module-status"
+      [value]="activeFilter()"
+      (change)="activeFilter.set($any($event.target).value)"
+    >
+      <option value="all">All modules</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+    <button type="button" class="global-button secondary-button" (click)="applyFilters()">
+      Apply filters
+    </button>
+    <button type="button" class="global-button secondary-button" (click)="loadModules()">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      Refresh
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="admin-empty-state">Loading modules…</div>
+  } @else if (modules().length === 0) {
+    <div class="admin-empty-state">No modules match your search.</div>
+  } @else {
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Code</th>
+            <th>Availability</th>
+            <th>Trial</th>
+            <th>Prices</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (module of modules(); track module.id) {
+            <tr>
+              <td>
+                <strong>{{ module.name }}</strong>
+                @if (module.description) {
+                  <small class="module-description">{{ module.description }}</small>
+                }
+              </td>
+              <td>
+                <code>{{ module.code }}</code>
+              </td>
+              <td>
+                <span class="status-badge" [class.status-active]="module.isActive">
+                  {{ module.isActive ? 'Active' : 'Inactive' }}
+                </span>
+                @if (module.isFree) {
+                  <span class="detail-chip">Free</span>
+                }
+              </td>
+              <td>{{ module.includedInTrial ? 'Included' : 'Not included' }}</td>
+              <td>{{ module.prices.length }}</td>
+              <td>{{ module.createdAtUtc | date: 'mediumDate' }}</td>
+              <td>
+                <div class="row-actions">
+                  <a [routerLink]="['/Admin/modules/edit', module.id]">Edit</a>
+                  <a
+                    [routerLink]="['/Admin/module-prices']"
+                    [queryParams]="{ moduleId: module.id }"
+                  >
+                    Prices
+                  </a>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <nav class="module-pagination" aria-label="Module pages">
+    <button type="button" [disabled]="!hasPreviousPage() || loading()" (click)="previousPage()">
+      Previous
+    </button>
+    <button type="button" [disabled]="!hasNextPage() || loading()" (click)="nextPage()">
+      Next
+    </button>
+  </nav>
+</section>

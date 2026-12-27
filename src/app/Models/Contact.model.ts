@@ -1,29 +1,28 @@
 // ============================================================
-//  Contact DTO — matches the expected backend controller shape
-//  Controller: ContactController  →  POST  api/Contact/send
+// Contact submission payload accepted by POST api/contact/send.
 // ============================================================
 
 export interface ContactDto {
-  /** Full name of the person reaching out */
+  /** Full name of the person reaching out. */
   fullName: string;
 
-  /** Business / professional e-mail address */
+  /** Business or professional email address. */
   email: string;
 
-  /** Optional phone number (include country code) */
+  /** Optional phone number, including the country code when available. */
   phone: string;
 
-  /** Company or organisation name */
+  /** Optional company or organisation name. */
   company: string;
 
-  /** Reason for contact: Sales | Support | Partnership | Other */
+  /** Reason for contact. */
   subject: string;
 
-  /** Detailed message body */
+  /** Detailed message body. */
   message: string;
 }
 
-/** Shape returned by the backend after submitting the contact form */
+/** Shape returned by the backend after submitting the contact form. */
 export interface ContactResponseDto {
   success: boolean;
   message: string;

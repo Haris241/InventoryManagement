@@ -1,0 +1,77 @@
+<section class="module-form-page global-div p-5">
+  <header class="form-page-header">
+    <div>
+      <h1 class="text-2xl font-semibold">
+        <span class="gradient-heading">{{ isEditMode() ? 'Edit module' : 'Add module' }}</span>
+      </h1>
+      <p>Configure the module name, availability, and trial behavior.</p>
+    </div>
+    <a class="text-link" routerLink="/Admin/modules">Back to modules</a>
+  </header>
+
+  <form class="module-form" (submit)="save($event)">
+    <div class="form-grid">
+      <label class="form-field">
+        <span>Module code <b>*</b></span>
+        <input
+          [formField]="moduleForm.code"
+          autocomplete="off"
+          placeholder="INVENTORY"
+        />
+        <app-field-errorS
+          [field]="moduleForm.code"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Module name <b>*</b></span>
+        <input
+          [formField]="moduleForm.name"
+          placeholder="Inventory Management"
+        />
+        <app-field-errorS
+          [field]="moduleForm.name"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        />
+      </label>
+
+      <label class="form-field form-field-wide">
+        <span>Description</span>
+        <textarea
+          [formField]="moduleForm.description"
+          rows="4"
+          placeholder="Describe the module for platform administration."
+        ></textarea>
+      </label>
+
+      <label class="form-field">
+        <span>Sort order <b>*</b></span>
+        <input [formField]="moduleForm.sortOrder" type="number" step="1" />
+        <app-field-errorS
+          [field]="moduleForm.sortOrder"
+          [submit]="formSubmitted()"
+          [backendErrors]="backendErrors()"
+        />
+      </label>
+    </div>
+
+    <div class="module-options">
+      <label><input [formField]="moduleForm.isFree" type="checkbox" /> Free module</label>
+      <label>
+        <input [formField]="moduleForm.includedInTrial" type="checkbox" />
+        Included in trial
+      </label>
+      <label><input [formField]="moduleForm.isActive" type="checkbox" /> Module is active</label>
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/Admin/modules">Cancel</a>
+      <button class="global-button" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Saving…' : isEditMode() ? 'Save changes' : 'Create module' }}
+      </button>
+    </div>
+  </form>
+</section>

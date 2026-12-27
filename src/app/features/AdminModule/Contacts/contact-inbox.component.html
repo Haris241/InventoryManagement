@@ -1,0 +1,110 @@
+<section class="contact-inbox global-div p-5">
+  <header class="inbox-header">
+    <div>
+      <h1 class="text-2xl font-semibold"><span class="gradient-heading">Contact inbox</span></h1>
+      <p>Questions, feedback, and support requests sent from the public contact form.</p>
+    </div>
+    <button class="refresh-button" type="button" (click)="loadMessages()">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      Refresh
+    </button>
+  </header>
+
+  <form class="inbox-filters" (ngSubmit)="applyFilters()">
+    <label class="filter-field" for="contact-search">
+      Search
+      <input
+        id="contact-search"
+        name="search"
+        type="search"
+        placeholder="Name, email, subject, or message"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+      />
+    </label>
+
+    <label class="filter-field filter-status" for="contact-status">
+      Read status
+      <select
+        id="contact-status"
+        name="readStatus"
+        [ngModel]="readFilter()"
+        (ngModelChange)="readFilter.set($event)"
+      >
+        <option value="all">All messages</option>
+        <option value="unread">Unread</option>
+        <option value="read">Read</option>
+      </select>
+    </label>
+
+    <button class="filter-submit" type="submit">Apply filters</button>
+  </form>
+
+  @if (loading()) {
+    <div class="inbox-state" role="status">Loading contact messages…</div>
+  } @else if (messages().length === 0) {
+    <div class="inbox-state">
+      <span class="material-symbols-outlined" aria-hidden="true">mark_email_read</span>
+      <strong>No messages found</strong>
+      <span>Try changing the search or read-status filter.</span>
+    </div>
+  } @else {
+    <div class="message-list">
+      @for (message of messages(); track message.id) {
+        <article class="message-card" [class.message-card-unread]="!message.isRead">
+          <header class="message-heading">
+            <div class="message-title">
+              <span class="read-indicator" [class.read-indicator-unread]="!message.isRead"></span>
+              <h2>{{ message.subject }}</h2>
+              <span class="message-status" [class.message-status-unread]="!message.isRead">
+                {{ message.isRead ? 'Read' : 'Unread' }}
+              </span>
+            </div>
+            <time [attr.datetime]="message.createdAt">
+              {{ message.createdAt | date: 'medium' }}
+            </time>
+          </header>
+
+          <div class="sender-details">
+            <strong>{{ message.fullName }}</strong>
+            <a [href]="'mailto:' + message.email">{{ message.email }}</a>
+            @if (message.phone) {
+              <a [href]="'tel:' + message.phone">{{ message.phone }}</a>
+            }
+            @if (message.company) {
+              <span>{{ message.company }}</span>
+            }
+          </div>
+
+          <p class="message-body">{{ message.message }}</p>
+
+          @if (!message.isRead) {
+            <footer class="message-actions">
+              <button
+                class="mark-read-button"
+                type="button"
+                [disabled]="updatingId() === message.id"
+                (click)="markAsRead(message)"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">done</span>
+                {{ updatingId() === message.id ? 'Updating…' : 'Mark as read' }}
+              </button>
+            </footer>
+          }
+        </article>
+      }
+    </div>
+  }
+
+  <nav class="inbox-pagination" aria-label="Contact messages pages">
+    <button type="button" [disabled]="!hasPreviousPage() || loading()" (click)="previousPage()">
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      Previous
+    </button>
+    <span>Showing 20 messages per view</span>
+    <button type="button" [disabled]="!hasNextPage() || loading()" (click)="nextPage()">
+      Next
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+  </nav>
+</section>

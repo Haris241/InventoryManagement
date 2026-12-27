@@ -22,6 +22,9 @@ export class AdminLayoutComponent {
   menuItems: AdminNavItem[] = [
     { label: 'Dashboard', route: '/Admin/dashboard', icon: 'dashboard' },
     { label: 'Clients', route: '/Admin/clients', icon: 'business' },
+    { label: 'Modules', route: '/Admin/modules', icon: 'extension' },
+    { label: 'Module Prices', route: '/Admin/module-prices', icon: 'payments' },
+    { label: 'Contact Inbox', route: '/Admin/contacts', icon: 'contact_mail' },
   ];
 
   isCollapsed = signal(false);

@@ -1,0 +1,55 @@
+.client-filters {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.client-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.client-filters input,
+.client-filters select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--Outline);
+  border-radius: 8px;
+  background: var(--DivColour);
+  color: var(--White);
+  font: inherit;
+  font-weight: 400;
+}
+
+.client-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.client-pagination button {
+  min-width: 90px;
+  padding: 8px 12px;
+  border: 1px solid var(--Outline);
+  border-radius: 8px;
+  background: var(--DivColour);
+  color: var(--White);
+  cursor: pointer;
+}
+
+.client-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 700px) {
+  .client-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,130 @@
+.price-page {
+  color: var(--White);
+}
+
+.price-page-header,
+.price-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.price-page-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--Outline);
+}
+
+.price-page-header h1,
+.price-page-header p {
+  margin: 0;
+}
+
+.price-page-header p {
+  margin-top: 5px;
+  color: color-mix(in srgb, var(--White) 68%, transparent);
+}
+
+.price-filter {
+  justify-content: flex-start;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.price-filter input,
+.price-filter select {
+  min-width: 170px;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--Outline);
+  border-radius: 8px;
+  background: var(--DivColour);
+  color: var(--White);
+}
+
+.secondary-button {
+  padding: 9px 14px;
+}
+
+.price-table-wrap {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.price-table th,
+.price-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--Outline);
+  white-space: nowrap;
+}
+
+.price-table th {
+  color: color-mix(in srgb, var(--White) 70%, transparent);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.price-table td small {
+  display: block;
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--White) 62%, transparent);
+}
+
+.price-table td a {
+  color: var(--MainColour);
+  text-decoration: none;
+}
+
+.price-status {
+  padding: 4px 8px;
+  border: 1px solid var(--Outline);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.price-status-active {
+  border-color: color-mix(in srgb, #22c55e 45%, var(--Outline));
+  color: #4ade80;
+}
+
+.price-empty-state {
+  padding: 38px 16px;
+  color: color-mix(in srgb, var(--White) 65%, transparent);
+  text-align: center;
+}
+
+.price-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.price-pagination button {
+  min-width: 90px;
+  padding: 8px 12px;
+  border: 1px solid var(--Outline);
+  border-radius: 8px;
+  background: var(--DivColour);
+  color: var(--White);
+  cursor: pointer;
+}
+
+.price-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .price-page-header,
+  .price-filter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
