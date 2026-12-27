@@ -1,122 +1,229 @@
-.admin-shell {
-  display: flex;
-  background: var(--BackgroundColour, #101014);
-  color: var(--White, #f4f4f5);
+.active {
+  background-color: var(--MainColour);
 }
-.admin-sidebar {
-  width: 248px;
-  min-height: 100vh;
-  padding: 22px 14px;
-  background: var(--DivColour, #18181b);
-  border-right: 1px solid var(--Outline, #2b2b31);
+
+.LayoutHeight {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.custom {
+  margin-left: 10px;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+.custom-dropdown {
+  margin-left: 5px;
+  font-family: sans-serif;
+  font-size: 13px;
+}
+
+.sidebar {
+  width: 230px;
+  height: 100vh;
+  height: 100dvh;
+  transition: width 0.3s ease;
+  color: var(--White);
   display: flex;
   flex-direction: column;
+  border-right: 1px solid var(--Outline);
+  background-color: var(--DivColour);
+  z-index: 2;
+  flex-shrink: 0;
+  overflow: hidden;
 }
-.admin-brand {
+
+.sidebar-header {
+  height: 60px;
+  min-height: 60px;
+  border-bottom: 1px solid var(--White);
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  color: var(--White);
-  font-size: 1rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.admin-brand .material-symbols-outlined {
-  color: var(--MainColour);
-}
-.admin-nav-label {
-  margin: 38px 10px 10px;
-  color: #71717a;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.admin-nav-link {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  padding: 11px 12px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: #a1a1aa;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-.admin-nav-link:hover,
-.admin-nav-link.active {
-  background: color-mix(in srgb, var(--MainColour) 13%, transparent);
-  color: var(--White);
-}
-.admin-nav-link .material-symbols-outlined {
-  font-size: 20px;
-}
-.admin-sidebar-bottom {
-  margin-top: auto;
-  border-top: 1px solid var(--Outline);
-  padding-top: 12px;
-}
-.admin-main {
-  min-width: 0;
-  flex: 1;
-  padding: 24px clamp(16px, 3vw, 38px);
-}
-.admin-topbar {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
-  padding: 17px 20px;
-  border: 1px solid var(--Outline);
-  border-radius: 13px;
-  background: var(--DivColour);
+  align-items: center;
 }
-.admin-topbar h1 {
-  margin: 2px 0 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+
+.sidebar-menu {
+  flex: 1;
+  overflow-y: auto;
+  align-items: center;
 }
-.admin-topbar > .material-symbols-outlined {
-  font-size: 27px;
-  color: var(--MainColour);
+
+.sidebar-footer {
+  min-height: 60px;
+  align-items: center;
+  display: flex;
+  border-top: 1px solid var(--Outline);
+  padding: 8px 0;
 }
-.admin-eyebrow {
-  color: #a1a1aa;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+
+.main {
+  background-color: var(--divBackgound);
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
-@media (max-width: 700px) {
-  .admin-shell {
-    display: block;
+
+.mainbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  border-bottom: 1px solid var(--Outline);
+  height: 60px;
+  background-color: var(--DivColour);
+  padding: 0px 40px 0px 40px;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.btnhover:hover {
+  background-color: var(--MainColour);
+}
+
+.sidebar.collapsed .btnhover:hover {
+  background-color: initial;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar.collapsed .material-symbols-outlined {
+  padding-left: 6px;
+}
+
+/* Mobile menu button - hidden on desktop via lg:hidden utility */
+.mobile-menu-btn {
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+/* Mobile backdrop overlay */
+.sidebar-backdrop {
+  display: none;
+}
+
+/* WebKit browsers */
+.sidebar-menu::-webkit-scrollbar {
+  width: 3px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+  background-color: var(--MainColour);
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 3px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background-color: var(--MainColour);
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.logo {
+  height: 50px;
+  width: 50px;
+}
+
+.sidebar .nav-link {
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 8px 8px;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    width: 200px;
+    transition: 0.3s ease;
+    z-index: 100;
   }
-  .admin-sidebar {
-    width: 100%;
-    min-height: auto;
-    padding: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+
+  .sidebar .nav-link {
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 8px 8px;
+    border-radius: 10px;
   }
-  .admin-brand {
-    grid-column: 1/-1;
+
+  /* Fully hide sidebar when collapsed on mobile */
+  .sidebar.collapsed {
+    width: 0;
+    border-right: none;
+    overflow: hidden;
+    padding: 0;
   }
-  .admin-nav-label {
+
+  .sidebar.collapsed .sidebar-header {
     display: none;
   }
-  .admin-sidebar-bottom {
-    display: contents;
+
+  .sidebar.collapsed .sidebar-footer {
+    display: none;
   }
-  .admin-nav-link {
-    justify-content: center;
-    padding: 9px 5px;
+
+  .main {
+    z-index: 1;
   }
-  .admin-main {
-    padding: 14px;
+
+  .sidebar.collapsed i {
+    padding-left: 0px;
+  }
+
+  .btnhover:hover {
+    background-color: initial;
+  }
+
+  /* Center logo properly on mobile */
+  .mainbar {
+    padding: 0px 16px;
+  }
+
+  /* Backdrop overlay for click-outside-to-close */
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 99;
+  }
+
+  .custom {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow-x: auto;
+    max-width: 130px;
+    display: inline-block;
+    vertical-align: middle;
+    scrollbar-width: none;
+  }
+
+  .custom::-webkit-scrollbar {
+    display: none;
   }
 }

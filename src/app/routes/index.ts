@@ -15,4 +15,9 @@ export const routes: Routes = [
   ...settingRoutes,
   ...adminRoutes,
   ...docsRoutes,
+  {
+    path: '**',
+    loadComponent: () =>
+      import('../shared/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];

@@ -1,166 +1,373 @@
-<form (ngSubmit)="registerUser($event)" class="w-full flex justify-center pt-10">
-    <div class="flex flex-wrap global-div p-5 mx-3 lg:mx-30">
-        <div class="w-full mb-4">
-            <h3 class="text-2xl font-semibold text-center mb-3">
-                <span class="gradient-heading">Let's Get Started!</span>
-            </h3>
-            <p class="text-sm text-center WhiteC mb-3">Create your account and take control of inventory from day
-                one.</p>
-            <hr class="second-color">
-        </div>
+<div class="register-page">
+  <!-- Above-the-Fold Registration Card -->
+  <section class="register-hero" aria-labelledby="register-heading">
+    <form (ngSubmit)="registerUser($event)" class="register-card global-div">
+      <div class="register-card-header">
+        <span class="register-badge">Enterprise Cloud ERP</span>
+        <h1 id="register-heading" class="text-2xl lg:text-3xl font-bold mt-2">
+          <span class="gradient-heading">Create Your Account</span>
+        </h1>
+        <p class="text-sm text-zinc-400 mt-1">
+          Start managing inventory, accounting, and POS operations from day one.
+        </p>
+      </div>
 
-        <!-- Name -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <p-floatLabel variant="on">
-                <div class="w-full lg:w-8/12">
-                    <input pInputText pSize="small" id="name" autocomplete="off" type="text" class="w-full"
-                        [formField]="registerForm.name">
-                    <label for="name">Name</label>
-                </div>
-            </p-floatLabel>
-            <app-field-errorS [field]="registerForm.name" [submit]="formSubmitted()" [backendErrors]="backendErrors()">
-            </app-field-errorS>
+      <hr class="second-color register-divider" />
+
+      <div class="register-grid">
+        <!-- Full Name / Company Name -->
+        <div class="register-field">
+          <p-floatLabel variant="on">
+            <input
+              pInputText
+              pSize="small"
+              id="name"
+              autocomplete="name"
+              type="text"
+              class="w-full"
+              [formField]="registerForm.name"
+            />
+            <label for="name" class="required">Name</label>
+          </p-floatLabel>
+          <app-field-errorS
+            [field]="registerForm.name"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
 
         <!-- Email -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <p-floatLabel variant="on">
-                <div class="w-full lg:w-8/12">
-                    <input pInputText pSize="small" id="email" autocomplete="off" type="text" class="w-full"
-                        [formField]="registerForm.email">
-                    <label for="email">Email</label>
-                </div>
-            </p-floatLabel>
-            <app-field-errorS [field]="registerForm.email" [submit]="formSubmitted()" [backendErrors]="backendErrors()">
-            </app-field-errorS>
+        <div class="register-field">
+          <p-floatLabel variant="on">
+            <input
+              pInputText
+              pSize="small"
+              id="email"
+              autocomplete="email"
+              type="email"
+              class="w-full"
+              [formField]="registerForm.email"
+            />
+            <label for="email" class="required">Email</label>
+          </p-floatLabel>
+          <app-field-errorS
+            [field]="registerForm.email"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
 
         <!-- Username -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <p-floatLabel variant="on">
-                <div class="w-full lg:w-8/12">
-                    <input pInputText pSize="small" id="userName" autocomplete="off" type="text" class="w-full"
-                        [formField]="registerForm.userName">
-                    <label for="userName">Username</label>
-                </div>
-            </p-floatLabel>
-            <app-field-errorS [field]="registerForm.userName" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
+        <div class="register-field">
+          <p-floatLabel variant="on">
+            <input
+              pInputText
+              pSize="small"
+              id="userName"
+              autocomplete="username"
+              type="text"
+              class="w-full"
+              [formField]="registerForm.userName"
+            />
+            <label for="userName" class="required">Username</label>
+          </p-floatLabel>
+          <app-field-errorS
+            [field]="registerForm.userName"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
 
         <!-- Phone No -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <p-floatLabel variant="on">
-                <div class="w-full lg:w-8/12">
-                    <input pInputText pSize="small" id="phoneNo" autocomplete="off" type="text" class="w-full"
-                        [formField]="registerForm.phoneNo">
-                    <label for="phoneNo">Phone No</label>
-                </div>
-            </p-floatLabel>
-            <app-field-errorS [field]="registerForm.phoneNo" [submit]="formSubmitted()"
-                [backendErrors]="backendErrors()">
-            </app-field-errorS>
+        <div class="register-field">
+          <p-floatLabel variant="on">
+            <input
+              pInputText
+              pSize="small"
+              id="phoneNo"
+              autocomplete="tel"
+              type="text"
+              class="w-full"
+              [formField]="registerForm.phoneNo"
+            />
+            <label for="phoneNo" class="required">Phone No</label>
+          </p-floatLabel>
+          <app-field-errorS
+            [field]="registerForm.phoneNo"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
 
         <!-- Password -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <div class="relative w-full">
-                <p-floatLabel variant="on">
-                    <div class="w-full lg:w-8/12 relative">
-                        <input pInputText pSize="small" id="password" autocomplete="off"
-                            [type]="showPassword ? 'text' : 'password'" [formField]="registerForm.password"
-                            class="w-full" autocomplete="new-password">
-                        <label for="password">Password</label>
-
-                        <button type="button" (click)="togglePassword()"
-                            class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500">
-                            <span class="material-symbols-outlined">
-                                {{ showPassword ? 'visibility_off' : 'visibility' }}
-                            </span>
-                        </button>
-                    </div>
-                </p-floatLabel>
-                <app-field-errorS [field]="registerForm.password" [submit]="formSubmitted()"
-                    [backendErrors]="backendErrors()">
-                </app-field-errorS>
-            </div>
+        <div class="register-field">
+          <div class="relative w-full">
+            <p-floatLabel variant="on">
+              <input
+                pInputText
+                pSize="small"
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                [formField]="registerForm.password"
+                class="w-full register-password-input"
+                autocomplete="new-password"
+                (focus)="passwordFocused.set(true)"
+                (blur)="passwordFocused.set(false)"
+              />
+              <label for="password" class="required">Password</label>
+            </p-floatLabel>
+            <button
+              type="button"
+              (click)="togglePassword()"
+              class="register-eye-btn"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              <span class="material-symbols-outlined">
+                {{ showPassword ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
+          </div>
+          <app-field-errorS
+            [field]="registerForm.password"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
 
         <!-- Confirm Password -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <div class="relative w-full">
-                <p-floatLabel variant="on">
-                    <div class="w-full lg:w-8/12 relative">
-                        <input pInputText pSize="small" id="confirmPassword" autocomplete="off"
-                            [type]="showConfirmPassword ? 'text' : 'password'"
-                            [formField]="registerForm.confirmPassword" class="w-full" autocomplete="new-password">
-                        <label for="confirmPassword">Confirm Password</label>
-
-                        <button type="button" (click)="toggleConfirmPassword()"
-                            class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500">
-                            <span class="material-symbols-outlined">
-                                {{ showConfirmPassword ? 'visibility_off' : 'visibility' }}
-                            </span>
-                        </button>
-                    </div>
-                </p-floatLabel>
-                <app-field-errorS [field]="registerForm.confirmPassword" [submit]="formSubmitted()"
-                    [backendErrors]="backendErrors()">
-                </app-field-errorS>
-            </div>
+        <div class="register-field">
+          <div class="relative w-full">
+            <p-floatLabel variant="on">
+              <input
+                pInputText
+                pSize="small"
+                id="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                [formField]="registerForm.confirmPassword"
+                class="w-full register-password-input"
+                autocomplete="new-password"
+              />
+              <label for="confirmPassword" class="required">Confirm Password</label>
+            </p-floatLabel>
+            <button
+              type="button"
+              (click)="toggleConfirmPassword()"
+              class="register-eye-btn"
+              [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'"
+            >
+              <span class="material-symbols-outlined">
+                {{ showConfirmPassword ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
+          </div>
+          <app-field-errorS
+            [field]="registerForm.confirmPassword"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
+          @if (confirmPasswordStatus() === 'mismatch') {
+            <p class="match-feedback is-mismatch">
+              <span class="material-symbols-outlined">cancel</span>
+              <span>Passwords do not match</span>
+            </p>
+          } @else if (confirmPasswordStatus() === 'match') {
+            <p class="match-feedback is-match">
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>Passwords match</span>
+            </p>
+          }
         </div>
 
-        <!-- Currency -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <div class="w-full">
-                <p-floatLabel variant="on">
-                    <div class="w-full lg:w-8/12">
-                        <p-select [(ngModel)]="registerModel().currencyCode" [ngModelOptions]="{standalone: true}"
-                            (ngModelChange)="updateField('currencyCode', $event)" [options]="currencies()"
-                            optionLabel="name" optionValue="code" class="w-full" inputId="currencyCode"
-                            [showClear]="true" [filter]="true" filterBy="name" />
-                        <label for="currencyCode">Currency</label>
-                    </div>
-                </p-floatLabel>
-                <app-field-errorS [field]="registerForm.currencyCode" [submit]="formSubmitted()"
-                    [backendErrors]="backendErrors()">
-                </app-field-errorS>
+        <!-- Live Password Requirements Panel (compact, full width of grid) -->
+        @if (showPasswordHints()) {
+          <div class="register-password-guide register-span-2">
+            <div class="password-strength-header">
+              <span class="password-guide-title">Password Requirements</span>
+              @if (passwordStrengthLabel()) {
+                <span class="password-strength-label" [ngClass]="passwordStrengthClass()">
+                  {{ passwordStrengthLabel() }}
+                </span>
+              }
             </div>
+            <div class="password-strength-track">
+              <div
+                class="password-strength-fill"
+                [ngClass]="passwordStrengthClass()"
+                [style.width.%]="(passwordScore() / 4) * 100"
+              ></div>
+            </div>
+            <ul class="password-rules-grid">
+              @for (rule of passwordRules(); track rule.key) {
+                <li [class.met]="rule.met">
+                  <span class="material-symbols-outlined">
+                    {{ rule.met ? 'check_circle' : 'radio_button_unchecked' }}
+                  </span>
+                  <span>{{ rule.label }}</span>
+                </li>
+              }
+            </ul>
+            <p class="password-note">Special characters are optional.</p>
+          </div>
+        }
+
+        <!-- Currency -->
+        <div class="register-field">
+          <p-floatLabel variant="on">
+            <p-select
+              [(ngModel)]="registerModel().currencyCode"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="updateField('currencyCode', $event)"
+              [options]="currencies()"
+              optionLabel="name"
+              optionValue="code"
+              class="w-full"
+              inputId="currencyCode"
+              [showClear]="true"
+              [filter]="true"
+              filterBy="name"
+            />
+            <label for="currencyCode" class="required">Currency</label>
+          </p-floatLabel>
+          <app-field-errorS
+            [field]="registerForm.currencyCode"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
 
         <!-- Fiscal Start Month -->
-        <div class="lg:w-1/4 w-full mb-3">
-            <div class="w-full">
-                <p-floatLabel variant="on">
-                    <div class="w-full lg:w-8/12">
-                        <p-select [(ngModel)]="registerModel().fiscalStartMonth" [ngModelOptions]="{standalone: true}"
-                            (ngModelChange)="updateField('fiscalStartMonth', $event)" inputId="fiscalStartMonth"
-                            [options]="monthsDropdown()" optionLabel="name" optionValue="value" class="w-full"
-                            [showClear]="true" [filter]="true" filterBy="name" />
-                        <label for="fiscalStartMonth">Fiscal Start Month</label>
-                    </div>
-                </p-floatLabel>
-                <app-field-errorS [field]="registerForm.fiscalStartMonth" [submit]="formSubmitted()"
-                    [backendErrors]="backendErrors()">
-                </app-field-errorS>
-            </div>
+        <div class="register-field">
+          <p-floatLabel variant="on">
+            <p-select
+              [(ngModel)]="registerModel().fiscalStartMonth"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="updateField('fiscalStartMonth', $event)"
+              inputId="fiscalStartMonth"
+              [options]="monthsDropdown()"
+              optionLabel="name"
+              optionValue="value"
+              class="w-full"
+              [showClear]="true"
+              [filter]="true"
+              filterBy="name"
+            />
+            <label for="fiscalStartMonth" class="required">Fiscal Start Month</label>
+          </p-floatLabel>
+          <app-field-errorS
+            [field]="registerForm.fiscalStartMonth"
+            [submit]="formSubmitted()"
+            [backendErrors]="backendErrors()"
+          />
         </div>
-        <ul class="text-red-500 text-sm font-medium pl-4">
-            @if (err) {
-            @for (e of err; track e) {
-            <li>{{ e }}</li>
-            }
-            }
-        </ul>
-        <div class="w-full flex justify-center m-3">
-            <button class="global-button" type="submit" [disabled]="submit()">
-                {{ submit() ? 'Processing...' : 'Register Now' }}
-            </button>
-        </div>
+      </div>
 
-        <div class="w-full flex justify-center mb-3">
-            <a routerLink="/login" class="text-sm WhiteC hover:underline">Back To Login</a>
+      @if (err.length) {
+        <ul class="register-errors">
+          @for (e of err; track e) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      }
+
+      <div class="register-actions">
+        <button class="global-button register-submit-btn" type="submit" [disabled]="submit()">
+          {{ submit() ? 'Creating Account...' : 'Create Account' }}
+        </button>
+        <p class="text-sm text-zinc-400">
+          Already have an account?
+          <a routerLink="/login" class="font-semibold second-color hover:underline ml-1">Sign In</a>
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Below-the-Fold SEO Content -->
+  <section class="seo-section" aria-label="Platform Features and Overview">
+    <div class="seo-container">
+      <div class="seo-intro">
+        <h2 class="text-2xl lg:text-3xl font-bold">
+          <span class="gradient-heading">All-in-One Inventory, POS &amp; Accounting ERP</span>
+        </h2>
+        <p class="seo-lead">
+          Harvora ERP helps growing retailers, wholesalers, and distributors unify stock control,
+          point-of-sale billing, procurement, and double-entry financial accounting inside a single
+          secure cloud workspace.
+        </p>
+      </div>
+
+      <div class="seo-features-grid">
+        <article class="global-div seo-feature-card">
+          <span class="material-symbols-outlined icon-color">inventory_2</span>
+          <h3>Real-Time Inventory Control</h3>
+          <p>
+            Track stock across multiple warehouses and bin locations with barcode support, goods
+            received notes (GRN), stock transfers, adjustments, and automated low-stock visibility.
+          </p>
+        </article>
+
+        <article class="global-div seo-feature-card">
+          <span class="material-symbols-outlined icon-color">point_of_sale</span>
+          <h3>High-Speed POS &amp; Sales Invoicing</h3>
+          <p>
+            Process retail checkouts rapidly with continuous barcode scanning, automatic line
+            creation, tax calculations, flexible payment modes, and instant receipt printing.
+          </p>
+        </article>
+
+        <article class="global-div seo-feature-card">
+          <span class="material-symbols-outlined icon-color">account_balance</span>
+          <h3>Integrated Financial Accounting</h3>
+          <p>
+            Manage your chart of accounts, fiscal years, automated vouchers, receivables, payables,
+            and financial statements without manual spreadsheet reconciliation.
+          </p>
+        </article>
+
+        <article class="global-div seo-feature-card">
+          <span class="material-symbols-outlined icon-color">security</span>
+          <h3>Enterprise Security &amp; Reliability</h3>
+          <p>
+            Every account is protected by strong password policies, unique email verification,
+            role-based access controls, and isolated multi-tenant data architecture.
+          </p>
+        </article>
+      </div>
+
+      <div class="global-div seo-faq">
+        <h2 class="text-xl font-bold mb-4 WhiteC">Frequently Asked Questions</h2>
+        <div class="seo-faq-grid">
+          <article>
+            <h3>Who is Harvora ERP built for?</h3>
+            <p>
+              Harvora ERP is designed for retail stores, wholesale distributors, warehouses, and
+              service businesses that need accurate inventory tracking connected directly to sales
+              and accounting.
+            </p>
+          </article>
+          <article>
+            <h3>Can I choose my own currency and fiscal year?</h3>
+            <p>
+              Yes. During registration you select your organization's base currency and fiscal start
+              month so reports, invoices, and accounting periods align with your region from day
+              one.
+            </p>
+          </article>
+          <article>
+            <h3>What are the password requirements?</h3>
+            <p>
+              Passwords must be at least 7 characters long and include at least one uppercase letter,
+              one lowercase letter, and one number. Special characters are optional.
+            </p>
+          </article>
+          <article>
+            <h3>Does it support barcode scanners for POS?</h3>
+            <p>
+              Yes. Standard USB and wireless barcode scanners work directly inside the POS terminal
+              for fast, hands-free item scanning and automatic line entry.
+            </p>
+          </article>
         </div>
+      </div>
     </div>
-</form>
+  </section>
+</div>

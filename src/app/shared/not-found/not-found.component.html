@@ -1,0 +1,42 @@
+<main class="not-found-page">
+  <section class="global-div not-found-card" aria-labelledby="not-found-title">
+    <a routerLink="/" class="not-found-logo-link">
+      <img src="/Logo.png" alt="Harvora ERP Logo" class="not-found-logo" />
+    </a>
+
+    <div class="not-found-code gradient-heading" aria-hidden="true">404</div>
+
+    <h1 id="not-found-title" class="not-found-title">Page Not Found</h1>
+
+    <p class="not-found-description">
+      The page you are looking for doesn't exist, may have been moved, or the URL might be
+      incorrect.
+    </p>
+
+    <div class="not-found-url-pill" title="Requested URL">
+      <span class="material-symbols-outlined">link_off</span>
+      <span>{{ requestedUrl() }}</span>
+    </div>
+
+    <div class="not-found-actions">
+      <a routerLink="/" class="global-button not-found-btn">
+        <span class="material-symbols-outlined">home</span>
+        <span>Go to Home</span>
+      </a>
+
+      <button type="button" class="not-found-secondary-btn" (click)="goBack()">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span>Go Back</span>
+      </button>
+    </div>
+
+    <hr class="second-color not-found-divider" />
+
+    <nav class="not-found-links" aria-label="Helpful Links">
+      <a routerLink="/">Home</a>
+      <a routerLink="/login">Sign In</a>
+      <a routerLink="/register">Register</a>
+      <a routerLink="/contact">Contact Support</a>
+    </nav>
+  </section>
+</main>

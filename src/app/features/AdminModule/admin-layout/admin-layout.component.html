@@ -1,25 +1,79 @@
-<div class="admin-shell min-h-screen">
-  <aside class="admin-sidebar">
-    <a routerLink="/Admin/clients" class="admin-brand"
-      ><span class="material-symbols-outlined">admin_panel_settings</span
-      ><span>Harvora Platform</span></a
-    >
-    <div class="admin-nav-label">Platform</div>
-    <a routerLink="/Admin/clients" routerLinkActive="active" class="admin-nav-link"
-      ><span class="material-symbols-outlined">business</span>Clients</a
-    >
-    <div class="admin-sidebar-bottom">
-      <app-profile-menu />
+<div class="flex LayoutHeight">
+  <!-- Mobile backdrop overlay -->
+  @if (isMobileSidebarOpen()) {
+    <div class="sidebar-backdrop" (click)="closeMobileSidebar()"></div>
+  }
+
+  <aside class="px-2 sidebar" [ngClass]="{ collapsed: isCollapsed() }">
+    <div class="sidebar-header">
+      @if (!isCollapsed()) {
+        <a routerLink="/Admin/dashboard">
+          <h5 class="font-bold">
+            <span class="gradient-heading">Admin Panel</span>
+          </h5>
+        </a>
+      }
+      <!-- Mobile hamburger inside sidebar (visible when sidebar is open on mobile) -->
+      <a class="btnhover nav-link lg:hidden" style="cursor: pointer" (click)="toogleSidebar()">
+        <span class="material-symbols-outlined">menu</span>
+      </a>
+      <!-- Desktop hamburger inside sidebar -->
+      <a
+        class="btnhover nav-link hidden lg:block"
+        style="cursor: pointer"
+        (click)="toogleSidebar()"
+      >
+        <span class="material-symbols-outlined">menu</span>
+      </a>
     </div>
-  </aside>
-  <main class="admin-main">
-    <header class="admin-topbar">
-      <div>
-        <span class="admin-eyebrow">ERPAdmin</span>
-        <h1>Platform Administration</h1>
+
+    @if (!isCollapsed() || !isMobile()) {
+      <nav class="mt-4 sidebar-menu">
+        <ul style="list-style: none; padding: 0; margin: 0">
+          @for (item of menuItems; track item.route) {
+            <li>
+              <a
+                class="flex nav-link"
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="onSelectMobile()"
+              >
+                <span class="material-symbols-outlined">{{ item.icon }}</span>
+                @if (!isCollapsed()) {
+                  <span class="custom">{{ item.label }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <app-profile-menu [collapsed]="isCollapsed()" />
       </div>
-      <span class="material-symbols-outlined">shield_person</span>
-    </header>
-    <router-outlet />
+    }
+  </aside>
+
+  <main class="flex-grow-1 main" [ngClass]="{ collapsed: isCollapsed() }">
+    <div class="mainbar flex items-center justify-between">
+      <div class="flex items-center">
+        <!-- Mobile-only hamburger in navbar -->
+        <a class="btnhover nav-link mobile-menu-btn lg:hidden" (click)="toogleSidebar()">
+          <span class="material-symbols-outlined">menu</span>
+        </a>
+        <button (click)="ChangeTheme()">
+          <span class="material-symbols-outlined">{{
+            themeService.isDark() ? 'light_mode' : 'dark_mode'
+          }}</span>
+        </button>
+      </div>
+      <div>
+        <img src="/Logo.png" alt="Inventory Management System Logo" class="logo" />
+      </div>
+      <div class="w-6"></div>
+    </div>
+    <div class="p-4 main-content">
+      <router-outlet></router-outlet>
+    </div>
   </main>
 </div>

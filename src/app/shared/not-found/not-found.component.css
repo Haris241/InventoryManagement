@@ -1,0 +1,163 @@
+.not-found-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: var(--divBackgound);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.not-found-logo-link {
+  display: inline-flex;
+  margin-bottom: 12px;
+}
+
+.not-found-logo {
+  height: 52px;
+  width: 52px;
+}
+
+.not-found-code {
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 4px 0 8px;
+}
+
+.not-found-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--White);
+}
+
+.not-found-description {
+  margin: 10px 0 18px;
+  max-width: 420px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.not-found-url-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--InputBackground);
+  border: 1px solid var(--Outline);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #d4d4d8;
+  word-break: break-all;
+  margin-bottom: 24px;
+}
+
+.not-found-url-pill .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--MainColour);
+  flex-shrink: 0;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.not-found-btn {
+  gap: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 20px;
+}
+
+.not-found-btn .material-symbols-outlined {
+  font-size: 19px;
+  color: inherit;
+}
+
+.not-found-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--Outline);
+  background: var(--InputBackground);
+  color: var(--White);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.not-found-secondary-btn:hover {
+  border-color: var(--MainColour);
+  background: color-mix(in srgb, var(--MainColour) 12%, var(--InputBackground));
+}
+
+.not-found-secondary-btn .material-symbols-outlined {
+  font-size: 19px;
+  color: inherit;
+}
+
+.not-found-divider {
+  width: 100%;
+  margin: 26px 0 18px;
+  opacity: 0.3;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  font-size: 0.85rem;
+}
+
+.not-found-links a {
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.not-found-links a:hover {
+  color: var(--MainColour);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .not-found-card {
+    padding: 32px 20px 24px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-btn,
+  .not-found-secondary-btn {
+    width: 100%;
+  }
+}
