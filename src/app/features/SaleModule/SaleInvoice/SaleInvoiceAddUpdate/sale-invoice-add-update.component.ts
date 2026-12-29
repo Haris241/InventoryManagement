@@ -1,5 +1,5 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { applyEach, form, required, validate } from '@angular/forms/signals';
+import { applyEach, FieldTree, form, FormField, required, validate } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import { FloatLabel } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
@@ -28,6 +28,7 @@ import { validateDecimalPlaces } from '../../../../shared/validators/decimal.val
   imports: [
     FloatLabel,
     FieldErrorSComponent,
+    FormField,
     FormsModule,
     InputTextModule,
     DatePickerModule,
@@ -121,6 +122,11 @@ export class SaleInvoiceAddUpdateComponent {
       });
     });
   });
+
+  nullableInputField<T>(field: FieldTree<T | null>): FieldTree<T> {
+    return field as unknown as FieldTree<T>;
+  }
+
   ngOnInit() {
     this.svc
       .getFormLookups()

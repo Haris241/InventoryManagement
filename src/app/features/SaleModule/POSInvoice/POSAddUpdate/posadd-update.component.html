@@ -93,9 +93,7 @@
             pInputText
             inputId="buyerName"
             class="w-full"
-            [ngModel]="model().buyerName"
-            [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="update('buyerName', $event)"
+            [formField]="nullableInputField(form.buyerName)"
           />
           <label for="buyerName">Buyer Name</label>
         </p-floatLabel>
@@ -140,9 +138,7 @@
                       [id]="'barcode-' + $index"
                       class="w-full pos-barcode-input"
                       autocomplete="off"
-                      [ngModel]="line.barcode"
-                      [ngModelOptions]="{ standalone: true }"
-                      (ngModelChange)="setLine($index, 'barcode', $event)"
+                      [formField]="form.lines[$index].barcode"
                       (keydown)="onBarcodeKeydown($event, $index)"
                     />
                     <label [for]="'barcode-' + $index">Scan Barcode</label>
@@ -221,9 +217,7 @@
                       pInputText
                       type="number"
                       class="pos-qty-input"
-                      [ngModel]="line.quantity"
-                      [ngModelOptions]="{ standalone: true }"
-                      (ngModelChange)="setLine($index, 'quantity', $event)"
+                      [formField]="nullableInputField(form.lines[$index].quantity)"
                     />
                     <button
                       type="button"
@@ -252,9 +246,7 @@
                       pInputText
                       type="number"
                       class="w-full"
-                      [ngModel]="line.rate"
-                      [ngModelOptions]="{ standalone: true }"
-                      (ngModelChange)="setLine($index, 'rate', $event)"
+                      [formField]="nullableInputField(form.lines[$index].rate)"
                     />
                     <label class="required">Rate</label>
                   </p-floatLabel>
@@ -269,9 +261,7 @@
                       pInputText
                       type="number"
                       class="w-full"
-                      [ngModel]="line.discountPercentage"
-                      [ngModelOptions]="{ standalone: true }"
-                      (ngModelChange)="setLine($index, 'discountPercentage', $event)"
+                      [formField]="nullableInputField(form.lines[$index].discountPercentage)"
                     />
                     <label>Disc %</label>
                   </p-floatLabel>
@@ -401,9 +391,7 @@
               type="number"
               inputId="cashReceived"
               class="w-full"
-              [ngModel]="model().cashReceived"
-              [ngModelOptions]="{ standalone: true }"
-              (ngModelChange)="update('cashReceived', $event)"
+              [formField]="nullableInputField(form.cashReceived)"
             />
             <label for="cashReceived">Cash Received</label>
           </p-floatLabel>
@@ -434,9 +422,7 @@
               pInputText
               inputId="transactionReference"
               class="w-full"
-              [ngModel]="model().transactionReference"
-              [ngModelOptions]="{ standalone: true }"
-              (ngModelChange)="update('transactionReference', $event)"
+              [formField]="nullableInputField(form.transactionReference)"
             />
             <label for="transactionReference">Transaction Reference</label>
           </p-floatLabel>
@@ -449,9 +435,7 @@
             pInputText
             inputId="description"
             class="w-full"
-            [ngModel]="model().description"
-            [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="update('description', $event)"
+            [formField]="nullableInputField(form.description)"
           />
           <label for="description">Note / Description</label>
         </p-floatLabel>

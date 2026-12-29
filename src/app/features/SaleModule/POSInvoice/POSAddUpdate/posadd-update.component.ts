@@ -7,7 +7,7 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { applyEach, form, required, validate } from '@angular/forms/signals';
+import { applyEach, FieldTree, form, FormField, required, validate } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import { FloatLabel } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
@@ -44,6 +44,7 @@ import { validateDecimalPlaces } from '../../../../shared/validators/decimal.val
     SelectModule,
     AutoCompleteModule,
     RouterLink,
+    FormField,
   ],
   templateUrl: './posadd-update.component.html',
   styleUrl: './posadd-update.component.css',
@@ -118,6 +119,10 @@ export class POSAddUpdateComponent {
       });
     });
   });
+
+  nullableInputField<T>(field: FieldTree<T | null>): FieldTree<T> {
+    return field as unknown as FieldTree<T>;
+  }
 
   itemCount = computed(
     () => this.model().lines.filter((l) => !!l.productVariantId).length,

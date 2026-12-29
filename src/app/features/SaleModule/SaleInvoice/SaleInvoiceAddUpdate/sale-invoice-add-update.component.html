@@ -125,9 +125,7 @@
           pInputText
           inputId="reference"
           class="w-full"
-          [ngModel]="model().customerReference"
-          [ngModelOptions]="{ standalone: true }"
-          (ngModelChange)="update('customerReference', $event)"
+          [formField]="nullableInputField(form.customerReference)"
         /><label for="reference">Customer Reference</label></p-floatLabel
       >
     </div>
@@ -137,9 +135,7 @@
           pInputText
           inputId="buyer"
           class="w-full"
-          [ngModel]="model().buyerName"
-          [ngModelOptions]="{ standalone: true }"
-          (ngModelChange)="update('buyerName', $event)"
+          [formField]="nullableInputField(form.buyerName)"
         /><label for="buyer">Buyer Name</label></p-floatLabel
       >
     </div>
@@ -149,9 +145,7 @@
           pInputText
           inputId="description"
           class="w-full"
-          [ngModel]="model().description"
-          [ngModelOptions]="{ standalone: true }"
-          (ngModelChange)="update('description', $event)"
+          [formField]="nullableInputField(form.description)"
         /><label for="description">Description</label></p-floatLabel
       >
     </div>
@@ -185,9 +179,7 @@
             type="number"
             inputId="cashReceived"
             class="w-full"
-            [ngModel]="model().cashReceived"
-            [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="update('cashReceived', $event)"
+            [formField]="nullableInputField(form.cashReceived)"
           /><label for="cashReceived">Cash Received</label></p-floatLabel
         >
       </div>
@@ -197,9 +189,7 @@
             pInputText
             inputId="transactionRef"
             class="w-full"
-            [ngModel]="model().transactionReference"
-            [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="update('transactionReference', $event)"
+            [formField]="nullableInputField(form.transactionReference)"
           /><label for="transactionRef">Transaction Reference</label></p-floatLabel
         >
       </div>
@@ -268,9 +258,7 @@
               pInputText
               type="number"
               class="w-full"
-              [ngModel]="line.quantity"
-              [ngModelOptions]="{ standalone: true }"
-              (ngModelChange)="setLine($index, 'quantity', $event)"
+              [formField]="nullableInputField(form.lines[$index].quantity)"
             /><label>Qty</label></p-floatLabel
           >
         </div>
@@ -287,9 +275,7 @@
                 pInputText
                 type="number"
                 class="w-full"
-                [ngModel]="line.rate"
-                [ngModelOptions]="{ standalone: true }"
-                (ngModelChange)="setLine($index, 'rate', $event)"
+                [formField]="nullableInputField(form.lines[$index].rate)"
               /><label>Rate</label></p-floatLabel
             >
           </div>
@@ -299,9 +285,7 @@
                 pInputText
                 type="number"
                 class="w-full"
-                [ngModel]="line.discountPercentage"
-                [ngModelOptions]="{ standalone: true }"
-                (ngModelChange)="setLine($index, 'discountPercentage', $event)"
+                [formField]="nullableInputField(form.lines[$index].discountPercentage)"
               /><label>Disc %</label></p-floatLabel
             >
           </div>
